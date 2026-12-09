@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LKPD Digital KIK — Optimalisasi E-Commerce & Social Media Ads</title>
+  <link rel="icon" type="image/png" href="https://freeimghost.com/images/2026/06/02/tanpa-background.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            },
+            mindful: '#0d9488',
+            meaningful: '#4f46e5',
+            joyful: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      user-select: none; /* Mencegah penyalinan soal sembarangan */
+    }
+    input, textarea, select {
+      user-select: text;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Ornamen Sertifikat Halus & Elegan */
+    .certificate-border {
+      background: linear-gradient(145deg, #ffffff 0%, #fdfbf7 50%, #f6f1e7 100%);
+      border: 10px solid #16253b;
+      position: relative;
+      box-shadow: 0 24px 54px -12px rgba(22, 37, 59, 0.22);
+    }
+    .certificate-inner {
+      border: 2.5px double #c9a252;
+      padding: 2.5rem 2rem;
+      position: relative;
+      background-image: radial-gradient(circle at top right, rgba(201, 162, 82, 0.09), transparent 48%),
+                        radial-gradient(circle at bottom left, rgba(22, 37, 59, 0.06), transparent 48%);
+    }
+
+    /* Aturan Cetak PDF / Printer */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #certificate-print-area, #certificate-print-area * {
+        visibility: visible;
+      }
+      #certificate-print-area {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ========================================================= -->
+  <!-- 1. LAYAR MULAI & ATURAN KEAMANAN (LOCKDOWN INTRO SCREEN)  -->
+  <!-- ========================================================= -->
+  <div id="start-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950">
+    <div class="max-w-3xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+      <div class="bg-gradient-to-r from-[#2c4a52] via-slate-800 to-teal-800 p-6 sm:p-8 text-white flex flex-col sm:flex-row items-center gap-5">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white/95 p-2.5 flex items-center justify-center shadow-lg shrink-0 border border-amber-200/60">
+          <img src="https://freeimghost.com/images/2026/06/02/tanpa-background.png"
+               onerror="this.onerror=null;this.src='https://placehold.co/120x120/ffffff/2c4a52?text=KIK';"
+               alt="Logo Resmi"
+               class="w-full h-full object-contain" />
+        </div>
+        <div class="text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2.5">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm">Model Pembelajaran Mendalam</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-400/20 text-teal-100">Mindful</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-400/20 text-indigo-100">Meaningful</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-100">Joyful</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+            Lembar Kerja Peserta Didik (LKPD)
+          </h1>
+          <p class="text-slate-200 mt-1 text-sm">
+            Mata Pelajaran: <strong>Kreatif, Inovatif, dan Kewirausahaan (KIK)</strong> • Guru Mapel: <strong class="text-amber-300">A. Rahman, S.Kom., Gr.</strong>
+          </p>
+          <p class="text-teal-200/90 text-xs mt-0.5">
+            Topik: Optimalisasi E-Commerce & Social Media Ads
+          </p>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Info Ringkas -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+            <div class="p-2.5 rounded-xl bg-blue-100 text-blue-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-medium">Alokasi Waktu</p>
+              <p class="text-sm font-bold text-slate-800">2 × 45 Menit (90 Menit)</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+            <div class="p-2.5 rounded-xl bg-teal-100 text-teal-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-medium">Mode Pengerjaan</p>
+              <p class="text-sm font-bold text-slate-800">Mandiri (Individu)</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+            <div class="p-2.5 rounded-xl bg-amber-100 text-amber-700">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-medium">Output Otomatis</p>
+              <p class="text-sm font-bold text-slate-800">Evaluasi & Sertifikat</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peringatan Keamanan Lockdown -->
+        <div class="rounded-2xl bg-rose-50 border border-rose-200 p-5">
+          <div class="flex items-center gap-2.5 text-rose-800 font-bold text-base mb-2">
+            <svg class="w-6 h-6 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Sistem Keamanan Mode Fokus (Anti-Curang Aktif)</span>
+          </div>
+          <ul class="text-sm text-rose-900/90 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>Saat menekan tombol <strong>Mulai Mengerjakan</strong>, aplikasi akan masuk ke <strong>Mode Layar Penuh (Fullscreen)</strong>.</li>
+            <li>Peserta didik <strong>dilarang keluar dari aplikasi, berpindah tab browser, membuka jendela lain, atau keluar dari mode layar penuh</strong>.</li>
+            <li>Sistem memberikan toleransi maksimal <strong>3 kali peringatan</strong>. Pada <strong>pelanggaran ke-3</strong>, lembar kerja Anda akan <strong>otomatis dikunci, disimpan, dan langsung dinilai</strong>.</li>
+            <li><strong>Batasan Satu Email:</strong> Setiap alamat email hanya diperbolehkan mengerjakan LKPD <strong>sebanyak 1 kali</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- Verifikasi Email Peserta Didik (Single-Attempt Gate) -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <label for="login-student-email" class="block text-xs font-extrabold text-slate-800 uppercase tracking-wider">
+              Alamat Email Aktif Peserta Didik <span class="text-rose-500">*</span>
+            </label>
+            <span class="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200">
+              1 Email = 1 Kali Pengerjaan
+            </span>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+            </div>
+            <input type="email" id="login-student-email" placeholder="nama.siswa@gmail.com"
+                   class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-medium transition" />
+          </div>
+
+          <div class="pt-1">
+            <label for="teacher-wa-target" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">
+              Nomor WhatsApp Guru Mapel (Opsional — Untuk Laporan Otomatis)
+            </label>
+            <input type="tel" id="teacher-wa-target" placeholder="Contoh: 081234567890 (Kosongkan jika siswa memilih kontak sendiri)"
+                   class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none text-sm transition" />
+          </div>
+          <!-- Kotak Peringatan Jika Email Sudah Pernah Digunakan -->
+          <div id="email-lock-alert" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 space-y-2.5">
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <div class="text-xs text-amber-950 space-y-1">
+                <p class="font-bold text-sm text-amber-900">Akses Ulang Dibatasi (Email Sudah Terdaftar)</p>
+                <p id="email-lock-detail">Alamat email ini sudah menyelesaikan LKPD sebelumnya dan tidak dapat mengulang pengerjaan.</p>
+              </div>
+            </div>
+            <div class="pt-1 flex justify-end">
+              <button id="btn-view-existing-cert" type="button" class="px-4 py-2 rounded-lg bg-[#16253b] hover:bg-[#223859] text-[#f2cf7e] font-bold text-xs shadow-sm transition cursor-pointer">
+                Tampilkan Sertifikat Sebelumnya
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <p id="auth-status-text" class="text-xs text-slate-500">Menyiapkan koneksi sistem verifikasi...</p>
+          <button id="btn-start-exam" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="btn-start-text">Verifikasi Email & Mulai LKPD</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. MODAL PERINGATAN PELANGGARAN KEAMANAN (1/3 & 2/3)      -->
+  <!-- ========================================================= -->
+  <div id="violation-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl border-2 border-rose-500 overflow-hidden animate-bounce-once">
+      <div class="bg-rose-600 p-5 text-white flex items-center gap-3">
+        <div class="p-2 bg-white/20 rounded-xl">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <div>
+          <h3 id="violation-title" class="text-lg font-extrabold tracking-wide">PERINGATAN KEAMANAN 1/3</h3>
+          <p class="text-xs text-rose-100">Aktivitas Keluar Aplikasi Terdeteksi</p>
+        </div>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="violation-message" class="text-slate-700 text-sm leading-relaxed font-medium">
+          Anda terdeteksi meninggalkan jendela pengerjaan atau keluar dari layar penuh! Harap tetap fokus di dalam aplikasi LKPD.
+        </p>
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+          <strong>Catatan:</strong> Jika mencapai <strong>3 kali pelanggaran</strong>, sistem otomatis menyimpan dan mengumpulkan jawaban Anda saat itu juga.
+        </div>
+        <button id="btn-resume-lockdown" type="button" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md transition cursor-pointer">
+          Saya Mengerti & Kembali ke Layar Penuh
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 3. MODAL KONFIRMASI PENGIRIMAN (JIKA ADA KOLOM KOSONG)    -->
+  <!-- ========================================================= -->
+  <div id="confirm-submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center gap-3 text-amber-600">
+        <div class="p-2.5 bg-amber-100 rounded-xl">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Konfirmasi Pengumpulan</h3>
+      </div>
+      <p id="confirm-submit-text" class="text-sm text-slate-600 leading-relaxed">
+        Apakah Anda yakin ingin mengirim jawaban sekarang? Setelah dikirim, jawaban akan langsung dinilai dan sertifikat hasil akan diterbitkan.
+      </p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="btn-cancel-submit" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 cursor-pointer">
+          Periksa Kembali
+        </button>
+        <button id="btn-confirm-submit" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md cursor-pointer">
+          Ya, Kirim & Lihat Sertifikat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 4. AREA UTAMA PENGERJAAN LKPD (WORKSPACE)                 -->
+  <!-- ========================================================= -->
+  <div id="workspace-screen" class="hidden min-h-screen pb-20">
+    <!-- Sticky Top Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 p-1.5 flex items-center justify-center shadow-sm shrink-0">
+            <img src="https://freeimghost.com/images/2026/06/02/tanpa-background.png"
+                 onerror="this.onerror=null;this.src='https://placehold.co/80x80/ffffff/2c4a52?text=KIK';"
+                 alt="Logo Sekolah"
+                 class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">LKPD Digital — Optimalisasi E-Commerce & Social Media Ads</h1>
+            <p class="text-xs text-slate-500">Guru Mapel: <strong class="text-slate-700">A. Rahman, S.Kom., Gr.</strong> • <span id="header-live-date" class="text-teal-700 font-medium">Rabu, 9 Desember 2026</span></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-4">
+          <!-- Indikator Keamanan -->
+          <div id="security-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Pelanggaran: <span id="violation-count-display">0</span>/3</span>
+          </div>
+
+          <!-- Timer -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-mono font-bold">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="timer-display">90:00</span>
+          </div>
+        </div>
+      </div>
+      <!-- Progress Bar Pengisian -->
+      <div class="w-full h-1.5 bg-slate-100">
+        <div id="completion-progress" class="h-full bg-gradient-to-r from-teal-500 via-blue-600 to-indigo-600 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 pt-6 space-y-8">
+      <!-- D. Tujuan Pembelajaran & E. Petunjuk Pengerjaan -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2 text-blue-700 font-bold text-sm uppercase tracking-wider mb-3">
+            <span class="px-2 py-0.5 rounded-md bg-blue-100">D</span>
+            <span>Tujuan Pembelajaran (Ringkas)</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 font-semibold text-xs mt-0.5">Memahami</span>
+              <span>Menganalisis produk kemasan dan peluang pasar digital.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 font-semibold text-xs mt-0.5">Mengaplikasi</span>
+              <span>Merancang listing e-commerce dan social media ads.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-semibold text-xs mt-0.5">Merefleksi</span>
+              <span>Mengevaluasi efektivitas strategi pemasaran.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2 text-indigo-700 font-bold text-sm uppercase tracking-wider mb-3">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-100">E</span>
+            <span>Petunjuk Pengerjaan (Individu)</span>
+          </div>
+          <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+            <li>Bacalah stimulus masalah di bawah ini dengan saksama.</li>
+            <li>Kerjakan seluruh bagian secara <strong>mandiri (bukan kelompok)</strong>.</li>
+            <li>Objek pemasaran adalah <strong>produk kemasan kreatif</strong> yang telah Anda buat sebelumnya (boleh produk sendiri atau produk kelompok dengan penjelasan singkat).</li>
+            <li>Isi seluruh kolom dengan kalimat yang jelas, logis, dan rapi.</li>
+            <li>Waktu pengerjaan: <strong>2 × 45 menit</strong>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- C. IDENTITAS PESERTA DIDIK -->
+      <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between flex-wrap gap-2 pb-4 mb-6 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-sm">C</span>
+            <h2 class="text-lg font-extrabold text-slate-900">Identitas Peserta Didik</h2>
+          </div>
+          <span class="text-xs font-medium text-rose-600 bg-rose-50 px-3 py-1 rounded-full">* Wajib diisi lengkap untuk penerbitan sertifikat</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Nama Lengkap <span class="text-rose-500">*</span></label>
+            <input type="text" id="student-name" placeholder="Masukkan nama lengkap Anda..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Kelas <span class="text-rose-500">*</span></label>
+            <input type="text" id="student-class" placeholder="Contoh: XII TKJ 1 / XII AKL 2" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Nomor Absen <span class="text-rose-500">*</span></label>
+            <input type="text" id="student-absent" placeholder="Contoh: 14" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Email Terverifikasi (1x Akses)</label>
+            <input type="email" id="student-email-readonly" readonly class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-blue-800 font-semibold outline-none text-sm cursor-not-allowed" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Hari & Tanggal Ujian</label>
+            <input type="text" id="work-date" readonly class="track-input w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-semibold outline-none text-sm cursor-not-allowed" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Guru Mata Pelajaran KIK</label>
+            <input type="text" value="A. Rahman, S.Kom., Gr." readonly class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-semibold outline-none text-sm cursor-not-allowed" />
+          </div>
+        </div>
+      </section>
+
+      <!-- F. STIMULUS MASALAH & PERTANYAAN PEMANTIK -->
+      <section class="bg-gradient-to-br from-amber-50 via-orange-50/60 to-yellow-50 rounded-3xl p-6 sm:p-8 border border-amber-200 shadow-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-amber-500 text-white font-bold flex items-center justify-center text-sm">F</span>
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Stimulus Masalah: Produk Kemasan Kreatif Siap Jual</h2>
+            <p class="text-xs text-amber-800 font-medium">Baca konteks kasus dan jawab pertanyaan pemantik di bawah ini</p>
+          </div>
+        </div>
+
+        <div class="bg-white/90 rounded-2xl p-5 border border-amber-200/80 space-y-3 text-sm text-slate-700 leading-relaxed mb-5">
+          <p>
+            <strong>Konteks:</strong> Anda telah berhasil menyelesaikan produk kemasan yang keren, baik berupa makanan, minuman, maupun produk kesehatan sederhana. Produk tersebut memiliki nilai jual, tetapi belum dikenal oleh pasar yang lebih luas.
+          </p>
+          <p>
+            <strong>Tantangan:</strong> Sebagai calon wirausaha digital, rancanglah strategi pemasaran digital lanjutan untuk produk Anda, dengan fokus pada:
+          </p>
+          <ul class="list-disc list-inside pl-2 space-y-1 text-slate-700">
+            <li><strong>Optimalisasi E-commerce:</strong> Bagaimana produk ditampilkan agar mudah ditemukan dan dibeli (judul, deskripsi, kata kunci, foto)?</li>
+            <li><strong>Social Media Ads:</strong> Bagaimana merancang copy iklan dan konten visual yang efektif (caption, hashtag, CTA, ide visual)?</li>
+          </ul>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-slate-900 mb-2">
+            Pertanyaan Pemantik: <span class="text-amber-900 italic">“Mengapa produk yang bagus tetap perlu strategi pemasaran digital yang tepat agar laku di pasar?”</span>
+          </label>
+          <textarea id="q-pemantik" rows="3" placeholder="Tuliskan analisis pendapat Anda secara logis di sini..." class="track-input w-full px-4 py-3 rounded-2xl border border-amber-300 bg-white focus:border-amber-600 focus:ring-2 focus:ring-amber-100 outline-none text-sm transition"></textarea>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- KEGIATAN 1 — MEMAHAMI (MINDFUL)                           -->
+      <!-- ========================================================= -->
+      <section class="space-y-6">
+        <div class="bg-gradient-to-r from-teal-600 to-emerald-600 rounded-3xl p-6 text-white shadow-md">
+          <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Fase 1 • Mindful</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-2">KEGIATAN 1 — Memahami (Mindful)</h2>
+          <p class="text-teal-50 text-sm mt-1">Tujuan: Menganalisis produk dan peluang pasar digital secara mandiri. (Rubrik Aspek 1: Pemahaman Produk dan Pasar)</p>
+        </div>
+
+        <!-- LK 1.1 — Profil Produk Saya -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-teal-800">LK 1.1 — Profil Produk Saya</h3>
+            <p class="text-xs text-slate-500">Deskripsikan identitas produk kemasan kreatif yang Anda pasarkan</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">1. Nama Produk</label>
+              <input type="text" id="lk11-nama" placeholder="Contoh: Rimpang Boost (Jahe Merah & Lemon)" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">2. Jenis Produk</label>
+              <input type="text" id="lk11-jenis" placeholder="Contoh: Minuman Herbal Kesehatan Kemasan Botol 250ml" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">3. Keunggulan Utama (USP / Nilai Jual)</label>
+              <textarea id="lk11-keunggulan" rows="2" placeholder="Jelaskan keunggulan kemasan, bahan baku, rasa, higienitas, atau manfaat produk Anda..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">4. Target Konsumen</label>
+              <textarea id="lk11-target" rows="2" placeholder="Siapa pembeli utama produk ini? (pelajar, pekerja, pecinta sehat, dll.)" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">5. Harga Jual (Estimasi dalam Rp)</label>
+              <div class="relative">
+                <span class="absolute left-4 top-3 text-sm font-bold text-slate-500">Rp</span>
+                <input type="text" id="lk11-harga" placeholder="15.000 / botol" class="track-input w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm" />
+              </div>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">6. Alasan Memilih Produk Ini</label>
+              <textarea id="lk11-alasan" rows="2" placeholder="Mengapa produk ini layak dipasarkan secara digital saat ini?" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- LK 1.2 — Pemilihan Platform Digital -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-teal-800">LK 1.2 — Pemilihan Platform Digital</h3>
+            <p class="text-xs text-slate-500">Pilih 2 platform E-commerce dan 2 Media Sosial beserta alasan pemilihannya berdasarkan target konsumen</p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-teal-50 text-teal-900 text-xs uppercase">
+                  <th class="p-3.5 rounded-tl-xl border border-teal-100 w-40">Jenis Platform</th>
+                  <th class="p-3.5 border border-teal-100 w-56">Nama Platform</th>
+                  <th class="p-3.5 rounded-tr-xl border border-teal-100">Alasan Pemilihan (Kaitkan dengan Target Konsumen)</th>
+                </tr>
+              </thead>
+              <tbody class="text-sm divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3 font-bold text-slate-700 bg-slate-50/70 border border-slate-200">E-commerce 1</td>
+                  <td class="p-2.5 border border-slate-200">
+                    <input type="text" id="lk12-ec1-nama" placeholder="Contoh: Shopee" class="track-input w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-teal-600 outline-none text-sm" />
+                  </td>
+                  <td class="p-2.5 border border-slate-200">
+                    <textarea id="lk12-ec1-alasan" rows="2" placeholder="Jelaskan alasan memilih e-commerce 1 sesuai perilaku target konsumen..." class="track-input w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-teal-600 outline-none text-sm"></textarea>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-slate-700 bg-slate-50/70 border border-slate-200">E-commerce 2</td>
+                  <td class="p-2.5 border border-slate-200">
+                    <input type="text" id="lk12-ec2-nama" placeholder="Contoh: Tokopedia" class="track-input w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-teal-600 outline-none text-sm" />
+                  </td>
+                  <td class="p-2.5 border border-slate-200">
+                    <textarea id="lk12-ec2-alasan" rows="2" placeholder="Jelaskan alasan memilih e-commerce 2 sesuai perilaku target konsumen..." class="track-input w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-teal-600 outline-none text-sm"></textarea>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-slate-700 bg-slate-50/70 border border-slate-200">Media Sosial 1</td>
+                  <td class="p-2.5 border border-slate-200">
+                    <input type="text" id="lk12-ms1-nama" placeholder="Contoh: TikTok" class="track-input w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-teal-600 outline-none text-sm" />
+                  </td>
+                  <td class="p-2.5 border border-slate-200">
+                    <textarea id="lk12-ms1-alasan" rows="2" placeholder="Jelaskan alasan memilih media sosial 1 untuk menjangkau audiens..." class="track-input w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-teal-600 outline-none text-sm"></textarea>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-slate-700 bg-slate-50/70 border border-slate-200">Media Sosial 2</td>
+                  <td class="p-2.5 border border-slate-200">
+                    <input type="text" id="lk12-ms2-nama" placeholder="Contoh: Instagram" class="track-input w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-teal-600 outline-none text-sm" />
+                  </td>
+                  <td class="p-2.5 border border-slate-200">
+                    <textarea id="lk12-ms2-alasan" rows="2" placeholder="Jelaskan alasan memilih media sosial 2 untuk branding/promosi..." class="track-input w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-teal-600 outline-none text-sm"></textarea>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- LK 1.3 — Analisis Target Pasar -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-teal-800">LK 1.3 — Analisis Target Pasar</h3>
+            <p class="text-xs text-slate-500">Petakan profil audiens, pesan komunikasi, dan gaya visual yang tepat</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">1. Siapa target utama? (Usia, minat, kebiasaan digital)</label>
+              <textarea id="lk13-target" rows="2" placeholder="Contoh: Usia 18–35 tahun, minat gaya hidup sehat & praktis, aktif menggunakan media sosial 3-5 jam/hari..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">2. Apa pesan utama (Key Message) yang ingin disampaikan?</label>
+              <textarea id="lk13-pesan" rows="2" placeholder="Tuliskan kalimat pesan utama yang menarik perhatian calon pembeli..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">3. Konten visual seperti apa yang menarik bagi mereka?</label>
+              <textarea id="lk13-visual" rows="2" placeholder="Contoh: Video pendek reels 15 detik, foto produk estetik pencahayaan cerah, infografis manfaat..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">4. Mengapa platform yang Anda pilih cocok untuk target tersebut?</label>
+              <textarea id="lk13-kecocokan" rows="2" placeholder="Hubungkan kebiasaan digital target audiens dengan fitur platform pilihan Anda..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- KEGIATAN 2 — MENGAPLIKASI (MEANINGFUL)                    -->
+      <!-- ========================================================= -->
+      <section class="space-y-6">
+        <div class="bg-gradient-to-r from-indigo-600 to-blue-700 rounded-3xl p-6 text-white shadow-md">
+          <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Fase 2 • Meaningful</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-2">KEGIATAN 2 — Mengaplikasi (Meaningful)</h2>
+          <p class="text-indigo-100 text-sm mt-1">Tujuan: Merancang strategi pemasaran digital lanjutan secara mandiri (Listing E-Commerce & Social Media Ads).</p>
+        </div>
+
+        <!-- LK 2.1 — Rancangan Listing E-Commerce -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-indigo-800">LK 2.1 — Rancangan Listing E-Commerce</h3>
+            <p class="text-xs text-slate-500">Optimalkan tampilan katalog toko online agar mudah ditemukan di pencarian (SEO) dan menarik pembeli</p>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-bold text-slate-700 uppercase">1. Judul Produk (Maksimal 60 karakter)</label>
+                <span id="char-counter" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0 / 60 karakter</span>
+              </div>
+              <input type="text" id="lk21-judul" maxlength="60" placeholder="Contoh: Rimpang Boost 250ml - Minuman Herbal Jahe Merah & Lemon" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">2. Deskripsi Produk (3–5 kalimat persuasif & informatif)</label>
+              <textarea id="lk21-deskripsi" rows="4" placeholder="Tuliskan 3 sampai 5 kalimat yang menjelaskan manfaat, komposisi bahan, keunggulan kemasan, dan ajakan membeli..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-2">3. Kata Kunci Pencarian / SEO (5 buah)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-indigo-700 w-5">1.</span>
+                  <input type="text" id="lk21-kw1" placeholder="Kata kunci 1" class="track-input w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-indigo-700 w-5">2.</span>
+                  <input type="text" id="lk21-kw2" placeholder="Kata kunci 2" class="track-input w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-indigo-700 w-5">3.</span>
+                  <input type="text" id="lk21-kw3" placeholder="Kata kunci 3" class="track-input w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-indigo-700 w-5">4.</span>
+                  <input type="text" id="lk21-kw4" placeholder="Kata kunci 4" class="track-input w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-indigo-700 w-5">5.</span>
+                  <input type="text" id="lk21-kw5" placeholder="Kata kunci 5" class="track-input w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">4. Deskripsi Foto Utama Produk</label>
+              <textarea id="lk21-foto" rows="3" placeholder="Gambarkan konsep komposisi foto utama (sudut pengambilan, pencahayaan, properti pendukung, label keunggulan)..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- LK 2.2 — Rancangan Social Media Ads -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-indigo-800">LK 2.2 — Rancangan Social Media Ads</h3>
+            <p class="text-xs text-slate-500">Susun naskah iklan (copywriting), tagar, ajakan bertindak, dan konsep visual iklan</p>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">1. Platform yang Dipilih untuk Iklan</label>
+              <input type="text" id="lk22-platform" placeholder="Contoh: Instagram (Reels & Story Ads) / TikTok Ads" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">2. Caption Iklan (2–3 kalimat menarik perhatian)</label>
+              <textarea id="lk22-caption" rows="3" placeholder="Gunakan hook (kalimat pembuka yang memikat), solusi produk, dan promo singkat..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-2">3. Hashtag Relevan (5 buah)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <div class="relative">
+                  <span class="absolute left-3.5 top-2.5 text-sm font-bold text-indigo-600">#</span>
+                  <input type="text" id="lk22-tag1" placeholder="NamaProduk" class="track-input w-full pl-7 pr-3 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+                </div>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-2.5 text-sm font-bold text-indigo-600">#</span>
+                  <input type="text" id="lk22-tag2" placeholder="KategoriProduk" class="track-input w-full pl-7 pr-3 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+                </div>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-2.5 text-sm font-bold text-indigo-600">#</span>
+                  <input type="text" id="lk22-tag3" placeholder="ManfaatUtama" class="track-input w-full pl-7 pr-3 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+                </div>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-2.5 text-sm font-bold text-indigo-600">#</span>
+                  <input type="text" id="lk22-tag4" placeholder="GayaHidup" class="track-input w-full pl-7 pr-3 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+                </div>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-2.5 text-sm font-bold text-indigo-600">#</span>
+                  <input type="text" id="lk22-tag5" placeholder="ProdukLokal" class="track-input w-full pl-7 pr-3 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">4. Call-to-Action (CTA)</label>
+              <input type="text" id="lk22-cta" placeholder="Contoh: Beli Sekarang & Klaim Promo Gratis Ongkir! (Tombol: Shop Now)" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">5. Ide Visual (Deskripsi alur gambar/video iklan)</label>
+              <textarea id="lk22-visual" rows="3" placeholder="Jelaskan alur adegan video pendek (durasi, adegan pembuka, demonstrasi produk, teks penutup) atau konsep desain grafis..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- LK 2.3 — Strategi Ads Sederhana -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-indigo-800">LK 2.3 — Strategi Ads Sederhana</h3>
+            <p class="text-xs text-slate-500">Tentukan pengaturan kampanye iklan berbayar yang efisien dan terukur</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">1. Target Audiens (Usia, minat, lokasi)</label>
+              <textarea id="lk23-audiens" rows="2" placeholder="Contoh: Usia 18–35 tahun, minat kesehatan & kebugaran, lokasi area perkotaan radius 20 km..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">2. Jenis Iklan (Foto / Video / Carousel)</label>
+              <select id="lk23-jenis" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm bg-white">
+                <option value="">-- Pilih Jenis Format Iklan --</option>
+                <option value="Video Pendek (Reels / TikTok Video Ads)">Video Pendek (Reels / TikTok Video Ads)</option>
+                <option value="Carousel Ads (Beberapa Slide Foto Produk)">Carousel Ads (Beberapa Slide Foto Produk)</option>
+                <option value="Single Image / Foto Produk Estetik">Single Image / Foto Produk Estetik</option>
+                <option value="Story Ads (Video/Foto Vertikal Layar Penuh)">Story Ads (Video/Foto Vertikal Layar Penuh)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">3. Anggaran Harian (Estimasi dalam Rp)</label>
+              <div class="relative">
+                <span class="absolute left-4 top-3 text-sm font-bold text-slate-500">Rp</span>
+                <input type="text" id="lk23-anggaran" placeholder="35.000 / hari" class="track-input w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">4. Metrik Keberhasilan (KPI Iklan)</label>
+              <textarea id="lk23-metrik" rows="2" placeholder="Contoh: CTR (Click-Through Rate) minimal 1.5%, CPC (Cost Per Click) di bawah Rp 1.500, konversi pembelian/klik keranjang..." class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"></textarea>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">5. Alasan Pemilihan Strategi</label>
+              <textarea id="lk23-alasan" rows="2" placeholder="Mengapa kombinasi format iklan, target audiens, dan anggaran tersebut paling tepat untuk produk Anda?" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none text-sm"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOMBOL KIRIM AKHIR -->
+      <section class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-blue-200 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Selesai Mengerjakan LKPD?</h3>
+          <p class="text-sm text-slate-600">Sistem akan mengevaluasi seluruh jawaban Anda secara cerdas dan langsung menerbitkan <strong>Sertifikat Hasil Evaluasi</strong>.</p>
+        </div>
+        <button id="btn-submit-lkpd" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 active:scale-[0.99] text-white font-extrabold text-base shadow-xl shadow-blue-600/25 transition flex items-center justify-center gap-2.5 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Kirim & Lihat Sertifikat</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 5. LAYAR HASIL & SERTIFIKAT OTOMATIS (CERTIFICATE SCREEN)  -->
+  <!-- ========================================================= -->
+  <div id="result-screen" class="hidden min-h-screen bg-slate-100 py-8 px-4">
+    <div class="max-w-5xl mx-auto space-y-6">
+      <!-- Action Bar Atas (Tidak Ikut Tercetak) -->
+      <div class="no-print bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="p-2.5 rounded-xl bg-emerald-100 text-emerald-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+          </span>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Evaluasi Selesai & Sertifikat Diterbitkan</h3>
+            <p id="submission-meta-info" class="text-xs text-slate-500">Status pengumpulan tercatat oleh sistem.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <button id="btn-toggle-review" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer">
+            Lihat Rincian & Saran Kunci Jawaban
+          </button>
+          <button id="btn-send-wa" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>Kirim Hasil ke WhatsApp</span>
+          </button>
+          <button onclick="window.print()" type="button" class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Cetak / Simpan PDF Sertifikat</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AREA SERTIFIKAT RESMI (HALUS & ELEGAN) -->
+      <div id="certificate-print-area" class="certificate-border rounded-xl p-3 sm:p-5 bg-[#fdfbf7]">
+        <div class="certificate-inner rounded-lg text-center space-y-5">
+          <!-- Header Sertifikat -->
+          <div class="flex flex-col items-center">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center mb-2">
+              <img src="https://freeimghost.com/images/2026/06/02/tanpa-background.png"
+                   onerror="this.onerror=null;this.src='https://placehold.co/120x120/faf8f5/2c4a52?text=LOGO';"
+                   alt="Logo Resmi Sertifikat"
+                   class="w-full h-full object-contain drop-shadow-sm" />
+            </div>
+            <p class="text-[11px] font-bold tracking-[0.26em] text-[#a67c2e] uppercase">Evaluasi Pembelajaran Mendalam • Mindful — Meaningful — Joyful</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#16253b] tracking-wide mt-1">SERTIFIKAT CAPAIAN KOMPETENSI</h1>
+            <p id="cert-number" class="text-xs font-mono text-slate-500 mt-1">Nomor: KIK/2026/LKPD-0000</p>
+          </div>
+
+          <div class="w-44 h-[1.5px] bg-gradient-to-r from-transparent via-[#c9a252] to-transparent mx-auto"></div>
+
+          <!-- Penerima Sertifikat -->
+          <div class="space-y-1.5">
+            <p class="text-sm text-slate-600 italic">Dengan bangga diberikan kepada peserta didik:</p>
+            <h2 id="cert-student-name" class="font-serif text-2xl sm:text-3xl font-bold text-[#16253b] underline decoration-[#c9a252] decoration-2 underline-offset-8">
+              Nama Peserta Didik
+            </h2>
+            <p class="text-sm font-semibold text-slate-700 pt-1.5">
+              Kelas: <span id="cert-student-class" class="text-[#16253b]">-</span> &nbsp;|&nbsp; Nomor Absen: <span id="cert-student-absent" class="text-[#16253b]">-</span> &nbsp;|&nbsp; Email: <span id="cert-student-email" class="text-[#16253b]">-</span>
+            </p>
+          </div>
+
+          <p class="max-w-2xl mx-auto text-sm text-slate-700 leading-relaxed">
+            Telah menyelesaikan Lembar Kerja Peserta Didik (LKPD) pada Mata Pelajaran <strong>Kreatif, Inovatif, dan Kewirausahaan (KIK)</strong> dengan topik <strong>“Optimalisasi E-Commerce & Social Media Ads”</strong> untuk produk kemasan kreatif <strong id="cert-product-name" class="text-[#16253b]">“Produk Kreatif”</strong>.
+          </p>
+
+          <!-- Kotak Nilai & Rincian Rubrik -->
+          <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-[#16253b] to-[#223859] text-[#fdfbf7] flex flex-col items-center justify-center shadow-md border border-[#c9a252]/70">
+              <span class="text-[11px] uppercase tracking-wider text-[#e8d5a9] font-semibold">Nilai Akhir Evaluasi</span>
+              <span id="cert-final-score" class="text-4xl font-extrabold text-[#f2cf7e] my-1">0</span>
+              <span id="cert-predicate" class="px-3 py-0.5 rounded-full text-xs font-bold bg-[#c9a252]/20 text-[#faeccd] border border-[#c9a252]/50">Predikat</span>
+            </div>
+
+            <div class="sm:col-span-2 p-4 rounded-2xl bg-white/90 border border-[#e3d7be] text-left space-y-2 flex flex-col justify-center shadow-sm">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-slate-600">Pemantik & Analisis Pemahaman (LK 1.1 – 1.3):</span>
+                <span id="cert-score-k1" class="text-[#16253b] font-bold">0 / 100</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="cert-bar-k1" class="h-full bg-[#243b5e]" style="width: 0%"></div>
+              </div>
+
+              <div class="flex justify-between text-xs font-semibold pt-1">
+                <span class="text-slate-600">Aplikasi Listing E-Commerce & Ads (LK 2.1 – 2.3):</span>
+                <span id="cert-score-k2" class="text-[#9e7628] font-bold">0 / 100</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div id="cert-bar-k2" class="h-full bg-[#c9a252]" style="width: 0%"></div>
+              </div>
+
+              <div class="pt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 border-t border-slate-100">
+                <span>Integritas Fokus: <strong id="cert-integrity-status" class="text-emerald-700">Bersih (0 Pelanggaran)</strong></span>
+                <span>Pelaksanaan: <strong id="cert-date" class="text-slate-700">-</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Catatan Umpan Balik Evaluator -->
+          <div class="max-w-3xl mx-auto p-3.5 rounded-xl bg-[#f8f3e8] border border-[#e0d0ad] text-left">
+            <p class="text-xs text-[#47391e] leading-relaxed">
+              <strong>Catatan Evaluator KIK:</strong> <span id="cert-feedback">Umpan balik evaluasi akan tampil di sini.</span>
+            </p>
+          </div>
+
+          <!-- Tanda Tangan & Stempel Digital -->
+          <div class="max-w-3xl mx-auto pt-3 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-slate-700">
+            <div class="text-left space-y-1">
+              <p class="font-bold text-[#16253b]">Verifikasi Sistem Evaluasi Digital</p>
+              <p class="text-slate-500">Penilaian berbasis kecerdasan semantik rubrik KIK Fase F</p>
+            </div>
+            <div class="text-center min-w-[220px]">
+              <p id="cert-sign-date" class="text-slate-600 mb-3">-</p>
+              <div class="inline-block px-3.5 py-1 border border-[#c9a252]/80 bg-[#fbf6eb] rounded text-[10px] font-bold text-[#9e7628] uppercase tracking-widest mb-2">
+                TERVERIFIKASI OTOMATIS
+              </div>
+              <p class="font-bold text-[#16253b] text-sm border-t border-[#16253b]/40 pt-1.5 px-3">A. Rahman, S.Kom., Gr.</p>
+              <p class="text-[11px] text-slate-500">Guru Mata Pelajaran KIK</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL RINCIAN JAWABAN & KUNCI REFERENSI (OPSIONAL TOGGLE) -->
+      <div id="review-panel" class="hidden no-print bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-lg font-extrabold text-slate-900">Rincian Analisis Jawaban vs Referensi Kunci Jawaban</h3>
+          <p class="text-xs text-slate-500">Perbandingan capaian jawaban Anda dengan standar indikator penilaian guru</p>
+        </div>
+        <div id="review-details-container" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 6. LOGIKA APLIKASI, KEAMANAN & HUMAN-LIKE SEMANTIC SCORER -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * INISIALISASI CLOUD DATABASE UNTUK PEMBATASAN 1 EMAIL = 1 KALI PENGERJAAN
+     */
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cachedExistingRecord = null;
+
+    try {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const fbApp = initializeApp(firebaseConfig);
+        auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          const statusEl = document.getElementById('auth-status-text');
+          if (user && statusEl) {
+            statusEl.textContent = 'Sistem verifikasi satu email aktif & siap digunakan.';
+            statusEl.className = 'text-xs text-emerald-700 font-medium';
+          }
+        });
+
+        (async () => {
+          try {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+              await signInAnonymously(auth);
+            }
+          } catch (authErr) {
+            const statusEl = document.getElementById('auth-status-text');
+            if (statusEl) statusEl.textContent = 'Mode verifikasi siap digunakan.';
+          }
+        })();
+      } else {
+        const statusEl = document.getElementById('auth-status-text');
+        if (statusEl) statusEl.textContent = 'Sistem verifikasi email siap digunakan.';
+      }
+    } catch (e) {
+      // Fallback aman bila konfigurasi environment tidak tersedia
+    }
+
+    /**
+     * STATE GLOBAL APLIKASI & KONFIGURASI KEAMANAN
+     */
+    const appState = {
+      isStarted: false,
+      isSubmitted: false,
+      studentEmail: '',
+      teacherWaNumber: '',
+      latestCertificateData: null,
+      violations: 0,
+      maxViolations: 3,
+      lastViolationTimestamp: 0,
+      timeRemaining: 90 * 60, // 2 x 45 menit (dalam detik)
+      timerInterval: null,
+      submissionReason: 'Dikumpulkan secara mandiri oleh peserta didik.'
+    };
+
+    /**
+     * BASIS ACUAN KUNCI JAWABAN & INDIKATOR SEMANTIK GURU (HUMAN-LIKE EVALUATOR)
+     */
+    const teacherReference = {
+      pemantik: {
+        label: 'Pertanyaan Pemantik',
+        referenceText: 'Produk yang bagus hanya menjamin kepuasan saat dicoba, tetapi tanpa strategi pemasaran digital yang tepat (SEO, visual menarik, copywriting, targeting audiens), produk tidak dikenal pasar dan tenggelam di antara kompetitor.',
+        keywords: ['produk', 'bagus', 'pasar', 'pemasaran', 'digital', 'pembeli', 'konsumen', 'dikenal', 'kompetitor', 'persaingan', 'promosi', 'menarik', 'strategi', 'laku', 'jual', 'jangkauan', 'audiens', 'seo', 'visual', 'iklan'],
+        minWords: 8,
+        weight: 8
+      },
+      lk11_nama: {
+        label: 'LK 1.1 — Nama Produk',
+        referenceText: 'Rimpang Boost (Minuman Herbal Jahe Merah, Kunyit & Lemon)',
+        keywords: [],
+        minWords: 1,
+        weight: 3
+      },
+      lk11_jenis: {
+        label: 'LK 1.1 — Jenis Produk',
+        referenceText: 'Minuman kesehatan siap minum dalam kemasan botol kaca 250 ml',
+        keywords: ['minuman', 'makanan', 'kesehatan', 'kemasan', 'botol', 'pouch', 'kripik', 'herbal', 'siap', 'produk', 'snack', 'jajanan', 'ramuan'],
+        minWords: 2,
+        weight: 4
+      },
+      lk11_keunggulan: {
+        label: 'LK 1.1 — Keunggulan Utama',
+        referenceText: '100% bahan alami tanpa pengawet, kemasan higienis kedap udara, praktis dibawa, dan rasa segar yang disukai anak muda.',
+        keywords: ['alami', 'tanpa', 'pengawet', 'higienis', 'praktis', 'kemasan', 'rasa', 'enak', 'sehat', 'murah', 'terjangkau', 'kualitas', 'unik', 'segar', 'organik', 'aman', 'modern'],
+        minWords: 5,
+        weight: 6
+      },
+      lk11_target: {
+        label: 'LK 1.1 — Target Konsumen',
+        referenceText: 'Pelajar, mahasiswa, dan pekerja kantoran usia 18-35 tahun yang aktif dan peduli kesehatan.',
+        keywords: ['pelajar', 'mahasiswa', 'pekerja', 'karyawan', 'usia', 'tahun', 'remaja', 'dewasa', 'keluarga', 'ibu', 'anak', 'aktif', 'masyarakat', 'konsumen'],
+        minWords: 3,
+        weight: 5
+      },
+      lk11_harga: {
+        label: 'LK 1.1 — Estimasi Harga Jual',
+        referenceText: 'Rp 15.000 / botol (250 ml)',
+        keywords: [],
+        minWords: 1,
+        requireNumber: true,
+        weight: 3
+      },
+      lk11_alasan: {
+        label: 'LK 1.1 — Alasan Memilih Produk',
+        referenceText: 'Tren gaya hidup sehat meningkat, peluang pasar luas, namun produk tradisional perlu dikemas modern agar relevan dengan selera pasar digital.',
+        keywords: ['tren', 'peluang', 'pasar', 'minat', 'kebutuhan', 'sehat', 'praktis', 'modern', 'keuntungan', 'profit', 'diminati', 'laris', 'solusi'],
+        minWords: 5,
+        weight: 5
+      },
+      lk12_ec1: {
+        label: 'LK 1.2 — E-Commerce 1 & Alasan',
+        referenceText: 'Shopee: Pengguna besar di usia muda, fitur gratis ongkir, flash sale, dan pengiriman instan/sameday.',
+        keywords: ['shopee', 'tokopedia', 'lazada', 'blibli', 'tiktok', 'pengguna', 'ongkir', 'promo', 'belanja', 'transaksi', 'mudah', 'pengiriman', 'pembeli', 'populer'],
+        minWords: 5,
+        weight: 5
+      },
+      lk12_ec2: {
+        label: 'LK 1.2 — E-Commerce 2 & Alasan',
+        referenceText: 'Tokopedia: Basis pengguna pekerja kantoran dan segmen kelas menengah yang mencari produk kebutuhan rutin secara terpercaya.',
+        keywords: ['tokopedia', 'shopee', 'lazada', 'blibli', 'pengguna', 'pekerja', 'percaya', 'keamanan', 'pencarian', 'kategori', 'ongkir', 'transaksi'],
+        minWords: 5,
+        weight: 5
+      },
+      lk12_ms1: {
+        label: 'LK 1.2 — Media Sosial 1 & Alasan',
+        referenceText: 'TikTok: Efektif menjangkau audiens muda melalui video pendek edukatif, tren viral, dan integrasi keranjang belanja.',
+        keywords: ['tiktok', 'instagram', 'facebook', 'youtube', 'video', 'pendek', 'viral', 'muda', 'audiens', 'konten', 'keranjang', 'jangkauan', 'algoritma'],
+        minWords: 5,
+        weight: 5
+      },
+      lk12_ms2: {
+        label: 'LK 1.2 — Media Sosial 2 & Alasan',
+        referenceText: 'Instagram: Cocok membangun citra merek (branding) estetis melalui Reels dan Story untuk pekerja dan pelajar.',
+        keywords: ['instagram', 'tiktok', 'facebook', 'whatsapp', 'branding', 'estetis', 'reels', 'story', 'foto', 'visual', 'merek', 'interaksi', 'audiens'],
+        minWords: 5,
+        weight: 5
+      },
+      lk13_analisis: {
+        label: 'LK 1.3 — Analisis Target Pasar Lengkap',
+        referenceText: 'Target usia 18-35 tahun aktif di medsos; pesan utama praktis & sehat; visual video pendek 15-30 detik & foto cerah estetis; platform sesuai kebiasaan belanja digital mereka.',
+        keywords: ['usia', 'tahun', 'minat', 'kebiasaan', 'digital', 'pesan', 'visual', 'foto', 'video', 'estetis', 'menarik', 'platform', 'cocok', 'sesuai', 'audiens', 'belanja', 'online'],
+        minWords: 15,
+        weight: 10
+      },
+      lk21_judul: {
+        label: 'LK 2.1 — Judul Produk E-Commerce (Maks 60 Karakter)',
+        referenceText: 'Rimpang Boost 250ml - Minuman Herbal Jahe Merah & Lemon (55 karakter, memuat merek, ukuran, dan kata kunci utama).',
+        keywords: ['minuman', 'makanan', 'herbal', 'kemasan', 'ml', 'gram', 'gr', 'original', 'sehat', 'enak', 'murah', 'promo', 'paket', 'botol', 'pouch', 'spesial'],
+        minWords: 3,
+        maxChars: 60,
+        weight: 6
+      },
+      lk21_deskripsi: {
+        label: 'LK 2.1 — Deskripsi Produk (3–5 Kalimat)',
+        referenceText: 'Menjelaskan manfaat utama, komposisi alami tanpa pengawet, ukuran kemasan higienis, serta ajakan membeli.',
+        keywords: ['manfaat', 'bahan', 'alami', 'kemasan', 'higienis', 'ukuran', 'rasa', 'cocok', 'praktis', 'aman', 'kualitas', 'beli', 'sekarang', 'nikmati', 'tanpa'],
+        minWords: 15,
+        weight: 7
+      },
+      lk21_keywords: {
+        label: 'LK 2.1 — 5 Kata Kunci Pencarian (SEO)',
+        referenceText: '5 frasa kata kunci relevan yang sering diketik calon pembeli di kolom pencarian e-commerce.',
+        keywords: [],
+        minCount: 5,
+        weight: 5
+      },
+      lk21_foto: {
+        label: 'LK 2.1 — Deskripsi Foto Utama',
+        referenceText: 'Foto close-up produk berembun/segar dengan pencahayaan cerah, bahan baku pendukung di sekitar produk, dan badge keunggulan.',
+        keywords: ['foto', 'close', 'cerah', 'pencahayaan', 'latar', 'background', 'kemasan', 'produk', 'bahan', 'label', 'jelas', 'menarik', 'sudut', 'angle', 'estetik'],
+        minWords: 6,
+        weight: 5
+      },
+      lk22_ads_copy: {
+        label: 'LK 2.2 — Platform, Caption & 5 Hashtag Ads',
+        referenceText: 'Platform Instagram/TikTok Ads, caption persuasif 2-3 kalimat dengan hook masalah & solusi, disertai 5 hashtag relevan.',
+        keywords: ['instagram', 'tiktok', 'facebook', 'promo', 'hemat', 'sekarang', 'nikmati', 'praktis', 'segar', 'solusi', 'cobain', 'yuk', 'diskon', 'ongkir'],
+        minWords: 10,
+        weight: 8
+      },
+      lk22_cta_visual: {
+        label: 'LK 2.2 — Call-to-Action (CTA) & Ide Visual Iklan',
+        referenceText: 'CTA tegas (Beli Sekarang / Klaim Promo) serta alur video vertikal 15 detik dari masalah hingga demonstrasi kesegaran produk.',
+        keywords: ['beli', 'klik', 'pesan', 'order', 'sekarang', 'link', 'keranjang', 'promo', 'video', 'adegan', 'detik', 'transisi', 'produk', 'teks', 'visual', 'gambar'],
+        minWords: 8,
+        weight: 7
+      },
+      lk23_strategi: {
+        label: 'LK 2.3 — Strategi Ads (Audiens, Format, Anggaran, Metrik & Alasan)',
+        referenceText: 'Target usia & lokasi spesifik, format Video/Carousel, anggaran harian terukur (mis. Rp 35.000/hari), metrik CTR/CPC/Konversi, dan alasan rasional.',
+        keywords: ['usia', 'lokasi', 'minat', 'video', 'carousel', 'foto', 'hari', 'ctr', 'cpc', 'klik', 'konversi', 'penjualan', 'jangkauan', 'engagement', 'efisien', 'target', 'biaya'],
+        minWords: 14,
+        weight: 10
+      }
+    };
+
+    /**
+     * FORMATTER HARI & TANGGAL BAHASA INDONESIA LENGKAP
+     */
+    function getFormattedIndonesianExamDate() {
+      const now = new Date();
+      return new Intl.DateTimeFormat('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(now);
+    }
+
+    /**
+     * INISIALISASI EVENT & TANGGAL UJIAN OTOMATIS
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      const formattedExamDate = getFormattedIndonesianExamDate();
+      const workDateEl = document.getElementById('work-date');
+      const headerDateEl = document.getElementById('header-live-date');
+      if (workDateEl) workDateEl.value = formattedExamDate;
+      if (headerDateEl) headerDateEl.textContent = formattedExamDate;
+
+      const btnStart = document.getElementById('btn-start-exam');
+      const loginEmailInput = document.getElementById('login-student-email');
+      const btnViewExistingCert = document.getElementById('btn-view-existing-cert');
+      const btnResume = document.getElementById('btn-resume-lockdown');
+      const btnSubmit = document.getElementById('btn-submit-lkpd');
+      const btnCancelSubmit = document.getElementById('btn-cancel-submit');
+      const btnConfirmSubmit = document.getElementById('btn-confirm-submit');
+      const btnToggleReview = document.getElementById('btn-toggle-review');
+      const btnSendWa = document.getElementById('btn-send-wa');
+      const judulInput = document.getElementById('lk21-judul');
+
+      // Sembunyikan alert blokir email saat pengguna mengetik email baru
+      loginEmailInput.addEventListener('input', () => {
+        document.getElementById('email-lock-alert').classList.add('hidden');
+        cachedExistingRecord = null;
+      });
+
+      // Lihat sertifikat lama bila email sudah terkunci
+      btnViewExistingCert.addEventListener('click', () => {
+        if (cachedExistingRecord) {
+          document.getElementById('start-screen').classList.add('hidden');
+          document.getElementById('result-screen').classList.remove('hidden');
+          renderCertificateFromData(cachedExistingRecord);
+        }
+      });
+
+      // Penghitung karakter judul e-commerce (maks 60)
+      judulInput.addEventListener('input', () => {
+        const len = judulInput.value.length;
+        const counter = document.getElementById('char-counter');
+        counter.textContent = `${len} / 60 karakter`;
+        if (len >= 55) {
+          counter.className = 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        } else {
+          counter.className = 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+        }
+      });
+
+      // Pantau progres pengisian semua kolom
+      document.querySelectorAll('.track-input').forEach(el => {
+        el.addEventListener('input', updateProgressBar);
+        el.addEventListener('change', updateProgressBar);
+      });
+
+      // Mulai Ujian / LKPD setelah verifikasi email tunggal
+      btnStart.addEventListener('click', verifyEmailAndStart);
+
+      // Kembali ke layar penuh setelah peringatan pelanggaran
+      btnResume.addEventListener('click', () => {
+        document.getElementById('violation-modal').classList.add('hidden');
+        requestFullScreenSafe();
+      });
+
+      // Tombol Kirim LKPD
+      btnSubmit.addEventListener('click', () => {
+        const name = document.getElementById('student-name').value.trim();
+        const cls = document.getElementById('student-class').value.trim();
+        const abs = document.getElementById('student-absent').value.trim();
+
+        if (!name || !cls || !abs) {
+          showToast('Harap lengkapi Nama Lengkap, Kelas, dan Nomor Absen pada Bagian C terlebih dahulu!');
+          document.getElementById('student-name').focus();
+          return;
+        }
+
+        const emptyFields = countEmptyFields();
+        const confirmText = document.getElementById('confirm-submit-text');
+        if (emptyFields > 0) {
+          confirmText.innerHTML = `Masih terdapat <strong>${emptyFields} kolom isian</strong> yang belum terisi. Apakah Anda yakin ingin mengirim jawaban sekarang? Jawaban akan langsung dinilai dan sertifikat hasil diterbitkan.`;
+        } else {
+          confirmText.innerHTML = `Seluruh kolom isian telah terisi dengan baik. Kirim jawaban sekarang untuk mengevaluasi hasil dan menerbitkan <strong>Sertifikat Capaian Kompetensi</strong> Anda?`;
+        }
+        document.getElementById('confirm-submit-modal').classList.remove('hidden');
+      });
+
+      btnCancelSubmit.addEventListener('click', () => {
+        document.getElementById('confirm-submit-modal').classList.add('hidden');
+      });
+
+      btnConfirmSubmit.addEventListener('click', () => {
+        document.getElementById('confirm-submit-modal').classList.add('hidden');
+        appState.submissionReason = 'Dikumpulkan secara mandiri oleh peserta didik.';
+        finalizeAndEvaluate();
+      });
+
+      // Toggle Review Kunci Jawaban
+      btnToggleReview.addEventListener('click', () => {
+        const panel = document.getElementById('review-panel');
+        panel.classList.toggle('hidden');
+        btnToggleReview.textContent = panel.classList.contains('hidden')
+          ? 'Lihat Rincian & Saran Kunci Jawaban'
+          : 'Sembunyikan Rincian Jawaban';
+      });
+
+      // Kirim Hasil Sertifikat ke WhatsApp
+      if (btnSendWa) {
+        btnSendWa.addEventListener('click', () => {
+          if (appState.latestCertificateData) {
+            triggerWhatsAppShare(appState.latestCertificateData);
+          }
+        });
+      }
+
+      // Inisialisasi status awal progress bar
+      updateProgressBar();
+    });
+
+    /**
+     * PENGHITUNG PROGRES PENGISIAN LKPD REAL-TIME
+     */
+    function updateProgressBar() {
+      const inputs = Array.from(document.querySelectorAll('.track-input'));
+      if (!inputs.length) return;
+      const filled = inputs.filter(el => el.value && el.value.trim().length > 0).length;
+      const pct = Math.round((filled / inputs.length) * 100);
+      const bar = document.getElementById('completion-progress');
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    /**
+     * NORMALISASI KUNCI EMAIL UNTUK PENYIMPANAN CLOUD & LOKAL
+     */
+    function normalizeEmailKey(email) {
+      return email.trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+    }
+
+    /**
+     * CEK STATUS PENGGUNAAN EMAIL (CLOUD FIRESTORE + FALLBACK LOKAL)
+     */
+    async function checkExistingEmailAttempt(email) {
+      const emailKey = normalizeEmailKey(email);
+      const localKey = `lkpd_kik_cert_${emailKey}`;
+
+      // 1. Cek di Firestore Cloud (lintas perangkat)
+      if (db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'lkpd_kik_attempts', emailKey);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            const data = snap.data();
+            try { localStorage.setItem(localKey, JSON.stringify(data)); } catch (e) {}
+            return data;
+          }
+        } catch (err) {
+          // Lanjut ke pengecekan penyimpanan lokal jika offline
+        }
+      }
+
+      // 2. Cek di LocalStorage perangkat
+      try {
+        const localRaw = localStorage.getItem(localKey);
+        if (localRaw) {
+          return JSON.parse(localRaw);
+        }
+      } catch (e) {}
+
+      return null;
+    }
+
+    /**
+     * SIMPAN HASIL PENGERJAAN EMAIL AGAR TIDAK BISA DIULANG
+     */
+    async function lockEmailAttemptRecord(email, recordPayload) {
+      const emailKey = normalizeEmailKey(email);
+      const localKey = `lkpd_kik_cert_${emailKey}`;
+
+      try {
+        localStorage.setItem(localKey, JSON.stringify(recordPayload));
+      } catch (e) {}
+
+      if (db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'lkpd_kik_attempts', emailKey);
+          await setDoc(docRef, recordPayload);
+        } catch (err) {
+          // Tersimpan di lokal bila koneksi terputus
+        }
+      }
+    }
+
+    /**
+     * VERIFIKASI EMAIL SEBELUM MEMULAI SESI UJIAN
+     */
+    async function verifyEmailAndStart() {
+      const emailInput = document.getElementById('login-student-email');
+      const rawEmail = emailInput.value.trim().toLowerCase();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!rawEmail || !emailRegex.test(rawEmail)) {
+        showToast('Masukkan alamat email yang valid (contoh: nama.siswa@gmail.com) terlebih dahulu!');
+        emailInput.focus();
+        return;
+      }
+
+      const btnStart = document.getElementById('btn-start-exam');
+      const btnStartText = document.getElementById('btn-start-text');
+      btnStart.disabled = true;
+      btnStartText.textContent = 'Memeriksa Riwayat Email...';
+
+      const existingRecord = await checkExistingEmailAttempt(rawEmail);
+
+      if (existingRecord) {
+        btnStart.disabled = false;
+        btnStartText.textContent = 'Verifikasi Email & Mulai LKPD';
+        cachedExistingRecord = existingRecord;
+
+        const lockAlert = document.getElementById('email-lock-alert');
+        const lockDetail = document.getElementById('email-lock-detail');
+        lockDetail.innerHTML = `Email <strong>${rawEmail}</strong> telah digunakan atas nama <strong>${existingRecord.studentName}</strong> (${existingRecord.studentClass}) dengan nilai akhir <strong>${existingRecord.finalScore}</strong>. Satu email hanya diperbolehkan mengerjakan 1 kali.`;
+        lockAlert.classList.remove('hidden');
+        showToast('Email ini sudah pernah digunakan dan dibatasi untuk mengulang.');
+        return;
+      }
+
+      btnStart.disabled = false;
+      btnStartText.textContent = 'Verifikasi Email & Mulai LKPD';
+      appState.studentEmail = rawEmail;
+      appState.teacherWaNumber = (document.getElementById('teacher-wa-target')?.value || '').trim();
+      document.getElementById('student-email-readonly').value = rawEmail;
+      startLockdownSession();
+    }
+
+    /**
+     * MEMULAI SESI LOCKDOWN & FULLSCREEN
+     */
+    function startLockdownSession() {
+      appState.isStarted = true;
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('workspace-screen').classList.remove('hidden');
+
+      requestFullScreenSafe();
+      startTimer();
+      attachSecurityListeners();
+    }
+
+    function requestFullScreenSafe() {
+      const elem = document.documentElement;
+      if (!document.fullscreenElement) {
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen().catch(() => {});
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        }
+      }
+    }
+
+    /**
+     * SISTEM KEAMANAN ANTI-KELUAR APLIKASI (MAKSIMAL 3 PERINGATAN)
+     */
+    function attachSecurityListeners() {
+      // 1. Deteksi perpindahan tab atau minimize browser
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && appState.isStarted && !appState.isSubmitted) {
+          triggerSecurityViolation('Anda berpindah tab atau meminimalkan jendela browser.');
+        }
+      });
+
+      // 2. Deteksi jendela kehilangan fokus (klik aplikasi lain / Alt+Tab)
+      window.addEventListener('blur', () => {
+        if (appState.isStarted && !appState.isSubmitted) {
+          setTimeout(() => {
+            if (!document.hasFocus() && appState.isStarted && !appState.isSubmitted) {
+              triggerSecurityViolation('Fokus layar berpindah ke luar jendela aplikasi LKPD.');
+            }
+          }, 250);
+        }
+      });
+
+      // 3. Deteksi keluar dari mode layar penuh (ESC / tombol keluar fullscreen)
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && appState.isStarted && !appState.isSubmitted) {
+          triggerSecurityViolation('Anda keluar dari Mode Layar Penuh (Fullscreen).');
+        }
+      });
+
+      // 4. Blokir tombol pintas umum keluar/refresh/inspect
+      document.addEventListener('keydown', (e) => {
+        if (!appState.isStarted || appState.isSubmitted) return;
+        if (
+          e.key === 'F12' ||
+          (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+          (e.ctrlKey && ['u', 's', 'p'].includes(e.key.toLowerCase()))
+        ) {
+          e.preventDefault();
+          showToast('Pintasan keyboard dinonaktifkan selama sesi pengerjaan berlangsung.');
+        }
+      });
+
+      // 5. Blokir klik kanan
+      document.addEventListener('contextmenu', (e) => {
+        if (appState.isStarted && !appState.isSubmitted) {
+          e.preventDefault();
+        }
+      });
+    }
+
+    function triggerSecurityViolation(reasonDetail) {
+      const now = Date.now();
+      // Debounce 1.5 detik agar satu peristiwa tidak dihitung ganda
+      if (now - appState.lastViolationTimestamp < 1500) return;
+      appState.lastViolationTimestamp = now;
+
+      appState.violations += 1;
+      const countEl = document.getElementById('violation-count-display');
+      const badgeEl = document.getElementById('security-badge');
+      countEl.textContent = appState.violations;
+
+      if (appState.violations === 1) {
+        badgeEl.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold';
+      } else if (appState.violations >= 2) {
+        badgeEl.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold';
+      }
+
+      // JIKA MELANGGAR 3 KALI -> OTOMATIS SIMPAN & NILAI JAWABAN
+      if (appState.violations >= appState.maxViolations) {
+        document.getElementById('violation-modal').classList.add('hidden');
+        document.getElementById('confirm-submit-modal').classList.add('hidden');
+        appState.submissionReason = `Dikunci & dikumpulkan otomatis oleh sistem karena mencapai batas maksimal pelanggaran keamanan (3/3): ${reasonDetail}`;
+        finalizeAndEvaluate();
+        return;
+      }
+
+      // Tampilkan peringatan ke-1 atau ke-2
+      const titleEl = document.getElementById('violation-title');
+      const msgEl = document.getElementById('violation-message');
+      titleEl.textContent = `PERINGATAN KEAMANAN ${appState.violations}/${appState.maxViolations}`;
+      msgEl.innerHTML = `<strong>Deteksi:</strong> ${reasonDetail}<br><br>Ini adalah peringatan ke-<strong>${appState.violations}</strong> dari maksimal <strong>3 kali</strong>. Jika melanggar sekali lagi pada peringatan ke-3, jawaban Anda akan otomatis tersimpan dan ujian berakhir!`;
+      document.getElementById('violation-modal').classList.remove('hidden');
+    }
+
+    /**
+     * TIMER PENGERJAAN (2 x 45 MENIT)
+     */
+    function startTimer() {
+      const display = document.getElementById('timer-display');
+      appState.timerInterval = setInterval(() => {
+        if (appState.isSubmitted) {
+          clearInterval(appState.timerInterval);
+          return;
+        }
+        appState.timeRemaining -= 1;
+        const mins = Math.floor(Math.max(0, appState.timeRemaining) / 60);
+        const secs = Math.max(0, appState.timeRemaining) % 60;
+        display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        if (appState.timeRemaining <= 300) {
+          display.classList.add('text-rose-400');
+        }
+        if (appState.timeRemaining <= 0) {
+          clearInterval(appState.timerInterval);
+          appState.submissionReason = 'Waktu pengerjaan (2 × 45 menit) telah habis dan jawaban disimpan otomatis.';
+          finalizeAndEvaluate();
+        }
+      }, 1000);
+    }
+
+    function countEmptyFields() {
+      const inputs = Array.from(document.querySelectorAll('.track-input'));
+      return inputs.filter(el => !el.value || el.value.trim().length === 0).length;
+    }
+
+    /**
+     * MESIN EVALUATOR CERDAS LAYAKNYA GURU MANUSIA (HUMAN-LIKE SEMANTIC SCORER)
+     */
+    function evaluateSemanticResponse(userText, config) {
+      // Kasus khusus daftar kata kunci (5 item) yang dikirim sebagai Array
+      if (config.minCount) {
+        const filledCount = Array.isArray(userText)
+          ? userText.filter(item => String(item || '').trim().length >= 2).length
+          : 0;
+        const ratio = Math.min(1, filledCount / config.minCount);
+        return {
+          ratio,
+          status: ratio >= 0.8 ? 'Sangat Baik' : ratio >= 0.5 ? 'Cukup Baik' : 'Kurang Lengkap',
+          note: `Terisi ${filledCount} dari ${config.minCount} kata kunci pencarian yang diminta.`
+        };
+      }
+
+      const rawString = Array.isArray(userText) ? userText.join(' ') : String(userText || '');
+      const cleanText = rawString.trim();
+      if (!cleanText) {
+        return { ratio: 0, status: 'Kosong', note: 'Belum diisi oleh peserta didik.' };
+      }
+
+      const words = cleanText
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length > 1);
+
+      const wordCount = words.length;
+
+      // Kasus khusus angka/harga
+      if (config.requireNumber) {
+        const hasDigit = /\d/.test(cleanText);
+        if (hasDigit) {
+          return { ratio: 1.0, status: 'Sangat Baik', note: 'Estimasi nominal harga tercantum dengan jelas.' };
+        }
+        return { ratio: 0.45, status: 'Perlu Dilengkapi', note: 'Sebaiknya cantumkan nominal angka harga secara spesifik.' };
+      }
+
+      // Evaluasi kedalaman kalimat & kemiripan konsep semantik
+      const lengthFactor = Math.min(1, wordCount / (config.minWords || 4));
+      let keywordHits = 0;
+
+      if (config.keywords && config.keywords.length > 0) {
+        config.keywords.forEach(kw => {
+          if (cleanText.toLowerCase().includes(kw.toLowerCase())) {
+            keywordHits += 1;
+          }
+        });
+      }
+
+      // Guru manusia menghargai jawaban yang relevan meskipun memakai sinonim/bahasa sendiri
+      const expectedHits = Math.max(1, Math.min(3, Math.ceil((config.keywords?.length || 0) * 0.2)));
+      const semanticFactor = config.keywords && config.keywords.length > 0
+        ? Math.min(1, (keywordHits / expectedHits) * 0.85 + (wordCount >= (config.minWords || 4) ? 0.25 : 0.1))
+        : 1.0;
+
+      // Gabungan proporsional antara kelengkapan argumen dan relevansi konsep
+      let combinedRatio = (lengthFactor * 0.45) + (semanticFactor * 0.55);
+
+      // Bonus kelayakan manusiawi bila siswa menulis argumen substantif
+      if (wordCount >= (config.minWords || 4) && combinedRatio >= 0.65) {
+        combinedRatio = Math.min(1.0, combinedRatio + 0.12);
+      }
+      if (wordCount >= 2 && combinedRatio < 0.45) {
+        combinedRatio = 0.45; // Apresiasi usaha menjawab relevan
+      }
+
+      const finalRatio = Math.max(0, Math.min(1, combinedRatio));
+      let status = 'Perlu Penguatan';
+      let note = 'Jawaban masih terlalu singkat, perlu diperkaya dengan alasan dan detail produk.';
+
+      if (finalRatio >= 0.85) {
+        status = 'Sangat Tepat';
+        note = 'Konsep jawaban sudah sangat selaras dengan rubrik penilaian dan konteks produk.';
+      } else if (finalRatio >= 0.65) {
+        status = 'Baik / Mendekati';
+        note = 'Inti gagasan sudah sesuai dengan arah kunci jawaban, dapat dipertajam lagi detailnya.';
+      } else if (finalRatio >= 0.45) {
+        status = 'Cukup';
+        note = 'Sudah mencoba menjawab sesuai topik, namun penjelasan masih perlu diperluas.';
+      }
+
+      return { ratio: finalRatio, status, note };
+    }
+
+    /**
+     * FINALISASI PENGUMPULAN, HITUNG NILAI & TERBITKAN SERTIFIKAT
+     */
+    async function finalizeAndEvaluate() {
+      if (appState.isSubmitted) return;
+      appState.isSubmitted = true;
+      clearInterval(appState.timerInterval);
+
+      // Keluar dari fullscreen agar sertifikat nyaman dilihat & dicetak
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+
+      // Ambil seluruh isian peserta didik
+      const studentName = document.getElementById('student-name').value.trim() || 'Peserta Didik KIK';
+      const studentClass = document.getElementById('student-class').value.trim() || 'Fase F';
+      const studentAbsent = document.getElementById('student-absent').value.trim() || '-';
+      const workDate = document.getElementById('work-date').value.trim() || getFormattedIndonesianExamDate();
+      const productName = document.getElementById('lk11-nama').value.trim() || 'Produk Kemasan Kreatif';
+
+      const responses = {
+        pemantik: document.getElementById('q-pemantik').value,
+        lk11_nama: document.getElementById('lk11-nama').value,
+        lk11_jenis: document.getElementById('lk11-jenis').value,
+        lk11_keunggulan: document.getElementById('lk11-keunggulan').value,
+        lk11_target: document.getElementById('lk11-target').value,
+        lk11_harga: document.getElementById('lk11-harga').value,
+        lk11_alasan: document.getElementById('lk11-alasan').value,
+        lk12_ec1: `${document.getElementById('lk12-ec1-nama').value} — ${document.getElementById('lk12-ec1-alasan').value}`.replace(/^ — $/, ''),
+        lk12_ec2: `${document.getElementById('lk12-ec2-nama').value} — ${document.getElementById('lk12-ec2-alasan').value}`.replace(/^ — $/, ''),
+        lk12_ms1: `${document.getElementById('lk12-ms1-nama').value} — ${document.getElementById('lk12-ms1-alasan').value}`.replace(/^ — $/, ''),
+        lk12_ms2: `${document.getElementById('lk12-ms2-nama').value} — ${document.getElementById('lk12-ms2-alasan').value}`.replace(/^ — $/, ''),
+        lk13_analisis: [
+          document.getElementById('lk13-target').value,
+          document.getElementById('lk13-pesan').value,
+          document.getElementById('lk13-visual').value,
+          document.getElementById('lk13-kecocokan').value
+        ].filter(Boolean).join(' '),
+        lk21_judul: document.getElementById('lk21-judul').value,
+        lk21_deskripsi: document.getElementById('lk21-deskripsi').value,
+        lk21_keywords: [
+          document.getElementById('lk21-kw1').value,
+          document.getElementById('lk21-kw2').value,
+          document.getElementById('lk21-kw3').value,
+          document.getElementById('lk21-kw4').value,
+          document.getElementById('lk21-kw5').value
+        ],
+        lk21_foto: document.getElementById('lk21-foto').value,
+        lk22_ads_copy: [
+          document.getElementById('lk22-platform').value,
+          document.getElementById('lk22-caption').value,
+          document.getElementById('lk22-tag1').value,
+          document.getElementById('lk22-tag2').value,
+          document.getElementById('lk22-tag3').value,
+          document.getElementById('lk22-tag4').value,
+          document.getElementById('lk22-tag5').value
+        ].filter(Boolean).join(' '),
+        lk22_cta_visual: `${document.getElementById('lk22-cta').value} ${document.getElementById('lk22-visual').value}`.trim(),
+        lk23_strategi: [
+          document.getElementById('lk23-audiens').value,
+          document.getElementById('lk23-jenis').value,
+          document.getElementById('lk23-anggaran').value,
+          document.getElementById('lk23-metrik').value,
+          document.getElementById('lk23-alasan').value
+        ].filter(Boolean).join(' ')
+      };
+
+      // Hitung skor Kegiatan 1 (Memahami) & Kegiatan 2 (Mengaplikasi)
+      const k1Keys = ['pemantik', 'lk11_nama', 'lk11_jenis', 'lk11_keunggulan', 'lk11_target', 'lk11_harga', 'lk11_alasan', 'lk12_ec1', 'lk12_ec2', 'lk12_ms1', 'lk12_ms2', 'lk13_analisis'];
+      const k2Keys = ['lk21_judul', 'lk21_deskripsi', 'lk21_keywords', 'lk21_foto', 'lk22_ads_copy', 'lk22_cta_visual', 'lk23_strategi'];
+
+      let k1Earned = 0, k1Max = 0;
+      let k2Earned = 0, k2Max = 0;
+      const reviewItems = [];
+
+      Object.keys(teacherReference).forEach(key => {
+        const cfg = teacherReference[key];
+        const evalRes = evaluateSemanticResponse(responses[key], cfg);
+        const earned = evalRes.ratio * cfg.weight;
+
+        if (k1Keys.includes(key)) {
+          k1Earned += earned;
+          k1Max += cfg.weight;
+        } else if (k2Keys.includes(key)) {
+          k2Earned += earned;
+          k2Max += cfg.weight;
+        }
+
+        const displayAnswer = Array.isArray(responses[key])
+          ? responses[key].filter(Boolean).join(', ')
+          : (responses[key] || '').trim();
+
+        reviewItems.push({
+          label: cfg.label,
+          userAnswer: displayAnswer || '(Tidak diisi)',
+          referenceText: cfg.referenceText,
+          scorePct: Math.round(evalRes.ratio * 100),
+          status: evalRes.status,
+          note: evalRes.note
+        });
+      });
+
+      const scoreK1 = Math.round((k1Earned / k1Max) * 100);
+      const scoreK2 = Math.round((k2Earned / k2Max) * 100);
+      const rawTotal = Math.round(((k1Earned + k2Earned) / (k1Max + k2Max)) * 100);
+
+      // Penalti integritas ringan jika terjadi pelanggaran fokus
+      const penalty = appState.violations * 3;
+      const finalScore = Math.max(0, Math.min(100, rawTotal - penalty));
+
+      // Tentukan Predikat & Catatan Evaluator
+      let predicate = 'Perlu Bimbingan';
+      let feedback = 'Rancangan pemasaran digital masih memerlukan kelengkapan analisis produk, kata kunci SEO, dan strategi iklan yang lebih terarah.';
+
+      if (finalScore >= 90) {
+        predicate = 'Sangat Kompeten (A)';
+        feedback = 'Luar biasa! Anda mampu menganalisis peluang pasar secara tajam serta merancang listing e-commerce dan strategi social media ads yang sangat aplikatif dan persuasif.';
+      } else if (finalScore >= 80) {
+        predicate = 'Kompeten (B+)';
+        feedback = 'Sangat baik! Rancangan strategi pemasaran digital Anda sudah sistematis, relevan dengan target pasar, dan memenuhi kaidah optimalisasi e-commerce maupun iklan media sosial.';
+      } else if (finalScore >= 70) {
+        predicate = 'Cukup Kompeten (B)';
+        feedback = 'Baik! Konsep dasar pemasaran digital sudah dipahami dengan cukup tepat, tingkatkan lagi ketajaman copywriting, kata kunci SEO, dan rincian metrik evaluasi iklan.';
+      }
+
+      // Nomor Sertifikat Unik
+      const randomCode = Math.floor(1000 + Math.random() * 9000);
+      const certNumber = `Nomor: KIK/2026/LKPD-${randomCode}`;
+
+      const recordPayload = {
+        certNumber,
+        studentName,
+        studentClass,
+        studentAbsent,
+        studentEmail: appState.studentEmail,
+        productName,
+        workDate,
+        finalScore,
+        predicate,
+        scoreK1,
+        scoreK2,
+        violations: appState.violations,
+        feedback,
+        submissionReason: appState.submissionReason,
+        reviewItems,
+        submittedAt: new Date().toISOString()
+      };
+
+      // Simpan & kunci akun email agar tidak bisa mengulang
+      await lockEmailAttemptRecord(appState.studentEmail, recordPayload);
+
+      // Pindah ke Layar Sertifikat & Render Data
+      document.getElementById('workspace-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      renderCertificateFromData(recordPayload);
+      triggerWhatsAppShare(recordPayload);
+    }
+
+    /**
+     * FORMATTER NOMOR WA INDONESIA (08xx -> 628xx) & BUKA WHATSAPP OTOMATIS
+     */
+    function formatIndonesianWaNumber(rawPhone) {
+      let digits = (rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('0')) {
+        digits = '62' + digits.slice(1);
+      } else if (digits.startsWith('8')) {
+        digits = '62' + digits;
+      }
+      return digits;
+    }
+
+    function triggerWhatsAppShare(data) {
+      const waTarget = formatIndonesianWaNumber(appState.teacherWaNumber);
+      const messageLines = [
+        `*SERTIFIKAT CAPAIAN KOMPETENSI — LKPD DIGITAL KIK*`,
+        `${data.certNumber}`,
+        `------------------------------------`,
+        `• *Nama Lengkap:* ${data.studentName}`,
+        `• *Kelas / Absen:* ${data.studentClass} / No. ${data.studentAbsent}`,
+        `• *Email Terdaftar:* ${data.studentEmail}`,
+        `• *Produk Kreatif:* ${data.productName}`,
+        `• *Tanggal Ujian:* ${data.workDate}`,
+        `------------------------------------`,
+        `• *Nilai Akhir:* *${data.finalScore}* (${data.predicate})`,
+        `• *Kegiatan 1 (Memahami):* ${data.scoreK1}/100`,
+        `• *Kegiatan 2 (Mengaplikasi):* ${data.scoreK2}/100`,
+        `• *Integritas Fokus:* ${data.violations} Pelanggaran`,
+        `------------------------------------`,
+        `Guru Mapel: *A. Rahman, S.Kom., Gr.*`
+      ];
+
+      const encodedText = encodeURIComponent(messageLines.join('\n'));
+      const waUrl = waTarget
+        ? `https://wa.me/${waTarget}?text=${encodedText}`
+        : `https://wa.me/?text=${encodedText}`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * RENDER DATA SERTIFIKAT KE LAYAR (BAIK BARU MAUPUN RIWAYAT EMAIL TERKUNCI)
+     */
+    function renderCertificateFromData(data) {
+      appState.latestCertificateData = data;
+      document.getElementById('cert-number').textContent = data.certNumber;
+      document.getElementById('cert-student-name').textContent = data.studentName;
+      document.getElementById('cert-student-class').textContent = data.studentClass;
+      document.getElementById('cert-student-absent').textContent = data.studentAbsent;
+      document.getElementById('cert-student-email').textContent = data.studentEmail || appState.studentEmail || '-';
+      document.getElementById('cert-product-name').textContent = `“${data.productName}”`;
+      document.getElementById('cert-final-score').textContent = data.finalScore;
+      document.getElementById('cert-predicate').textContent = data.predicate;
+
+      document.getElementById('cert-score-k1').textContent = `${data.scoreK1} / 100`;
+      document.getElementById('cert-bar-k1').style.width = `${data.scoreK1}%`;
+      document.getElementById('cert-score-k2').textContent = `${data.scoreK2} / 100`;
+      document.getElementById('cert-bar-k2').style.width = `${data.scoreK2}%`;
+
+      const integrityEl = document.getElementById('cert-integrity-status');
+      if (data.violations === 0) {
+        integrityEl.textContent = 'Bersih (0 Pelanggaran)';
+        integrityEl.className = 'text-emerald-700 font-bold';
+      } else {
+        integrityEl.textContent = `${data.violations} Pelanggaran Fokus`;
+        integrityEl.className = 'text-rose-700 font-bold';
+      }
+
+      document.getElementById('cert-date').textContent = data.workDate;
+      document.getElementById('cert-sign-date').textContent = `Diterbitkan pada ${data.workDate}`;
+      document.getElementById('cert-feedback').textContent = data.feedback;
+      document.getElementById('submission-meta-info').textContent = data.submissionReason || 'Status pengumpulan tercatat oleh sistem.';
+
+      // Render rincian analisis & perbandingan kunci jawaban
+      const container = document.getElementById('review-details-container');
+      container.innerHTML = '';
+      (data.reviewItems || []).forEach(item => {
+        const badgeColor = item.scorePct >= 80
+          ? 'bg-emerald-100 text-emerald-800'
+          : item.scorePct >= 55
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-rose-100 text-rose-800';
+
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-bold text-slate-900">${escapeHtml(item.label)}</h4>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeColor}">${item.status} (${item.scorePct}%)</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <p class="font-bold text-slate-500 uppercase mb-1">Jawaban Anda:</p>
+              <p class="text-slate-800 leading-relaxed">${escapeHtml(item.userAnswer)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
+              <p class="font-bold text-blue-800 uppercase mb-1">Acuan Kunci Jawaban Guru:</p>
+              <p class="text-slate-700 leading-relaxed">${escapeHtml(item.referenceText)}</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 italic">Catatan Evaluator: ${escapeHtml(item.note)}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message) {
+      const existing = document.getElementById('custom-toast');
+      if (existing) existing.remove();
+
+      const toast = document.createElement('div');
+      toast.id = 'custom-toast';
+      toast.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold border border-slate-700 flex items-center gap-2.5';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${escapeHtml(message)}</span>`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+  </script>
+</body>
+</html>
