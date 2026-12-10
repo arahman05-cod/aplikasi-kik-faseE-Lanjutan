@@ -224,11 +224,148 @@
         </div>
 
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-          <p id="auth-status-text" class="text-xs text-slate-500">Menyiapkan koneksi sistem verifikasi...</p>
+          <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+            <p id="auth-status-text" class="text-xs text-slate-500">Menyiapkan koneksi sistem verifikasi...</p>
+            <button id="btn-open-teacher-pin" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-300 flex items-center gap-1.5 transition cursor-pointer">
+              <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>Rekap Nilai (Guru)</span>
+            </button>
+          </div>
           <button id="btn-start-exam" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
             <span id="btn-start-text">Verifikasi Email & Mulai LKPD</span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 1B. MODAL VERIFIKASI PIN GURU (PIN: 1988)                 -->
+  <!-- ========================================================= -->
+  <div id="teacher-pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#16253b] p-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl bg-[#c9a252]/20 text-[#f2cf7e]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold">Akses Rekap Nilai Guru</h3>
+            <p class="text-[11px] text-slate-300">Masukkan PIN Keamanan Dashboard</p>
+          </div>
+        </div>
+        <button id="btn-close-pin-modal" type="button" class="text-slate-300 hover:text-white p-1 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label for="teacher-pin-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">PIN Keamanan Guru</label>
+          <input type="password" id="teacher-pin-input" maxlength="8" inputmode="numeric" placeholder="••••"
+                 class="w-full px-4 py-3 text-center text-2xl tracking-[0.5em] font-mono font-bold rounded-xl border border-slate-300 focus:border-[#16253b] focus:ring-2 focus:ring-blue-100 outline-none" />
+          <p id="teacher-pin-error" class="hidden text-xs text-rose-600 font-semibold mt-1.5 text-center">PIN salah! Silakan masukkan PIN dengan benar.</p>
+        </div>
+        <button id="btn-verify-teacher-pin" type="button" class="w-full py-3 rounded-xl bg-[#16253b] hover:bg-[#223859] text-[#f2cf7e] font-bold text-sm shadow-md transition cursor-pointer">
+          Buka Daftar Rekap Nilai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 1C. DASHBOARD REKAP NILAI SISWA (KHUSUS GURU - PIN 1988)  -->
+  <!-- ========================================================= -->
+  <div id="recap-screen" class="hidden min-h-screen bg-slate-100 py-8 px-4">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <!-- Header Rekap -->
+      <div class="bg-gradient-to-r from-[#16253b] to-[#243b5e] rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-[#c9a252]/20 text-[#f2cf7e] border border-[#c9a252]/40 text-xs font-bold uppercase tracking-wider">Portal Guru • Terproteksi PIN</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Daftar Rekap Nilai Peserta Didik</h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1">Mata Pelajaran: <strong>KIK</strong> • Guru Mapel: <strong class="text-[#f2cf7e]">A. Rahman, S.Kom., Gr.</strong></p>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button id="btn-refresh-recap" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>Muat Ulang</span>
+          </button>
+          <button id="btn-export-csv" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Unduh Excel (CSV)</span>
+          </button>
+          <button id="btn-exit-recap" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+            Tutup Rekap
+          </button>
+        </div>
+      </div>
+
+      <!-- Kartu Statistik Ringkas -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <p class="text-xs text-slate-500 font-semibold">Total Siswa Selesai</p>
+          <p id="recap-stat-total" class="text-2xl font-extrabold text-[#16253b] mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <p class="text-xs text-slate-500 font-semibold">Rata-Rata Nilai</p>
+          <p id="recap-stat-avg" class="text-2xl font-extrabold text-blue-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <p class="text-xs text-slate-500 font-semibold">Nilai Tertinggi</p>
+          <p id="recap-stat-max" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <p class="text-xs text-slate-500 font-semibold">Tuntas Kompeten (≥75)</p>
+          <p id="recap-stat-pass" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Filter & Tabel Rekap -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <input type="text" id="recap-search-input" placeholder="Cari nama siswa, kelas, email, atau nama produk..."
+                 class="w-full sm:w-96 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm" />
+          <p id="recap-source-info" class="text-xs text-slate-500">Memuat data rekap...</p>
+        </div>
+
+        <!-- Pengaturan Koneksi Database Google Spreadsheet -->
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          <div class="flex-1">
+            <label for="gsheet-webhook-input" class="block text-[11px] font-extrabold text-emerald-900 uppercase tracking-wider mb-1">
+              URL Database Google Spreadsheet (Google Apps Script Web App)
+            </label>
+            <input type="url" id="gsheet-webhook-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                   class="w-full px-3.5 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-mono text-slate-800 focus:border-emerald-600 outline-none" />
+          </div>
+          <div class="flex items-end">
+            <button id="btn-save-gsheet-url" type="button" class="w-full md:w-auto px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition cursor-pointer">
+              Simpan & Sinkron Spreadsheet
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200">
+                <th class="p-3.5">No</th>
+                <th class="p-3.5">Nama Peserta Didik</th>
+                <th class="p-3.5">Kelas / Absen</th>
+                <th class="p-3.5">Email</th>
+                <th class="p-3.5">Produk Kreatif</th>
+                <th class="p-3.5 text-center">K1</th>
+                <th class="p-3.5 text-center">K2</th>
+                <th class="p-3.5 text-center">Nilai Akhir</th>
+                <th class="p-3.5 text-center">Pelanggaran</th>
+                <th class="p-3.5 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="recap-table-body" class="divide-y divide-slate-200">
+              <tr>
+                <td colspan="10" class="p-8 text-center text-slate-500 text-sm">Belum ada data siswa yang menyelesaikan LKPD.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -765,6 +902,9 @@
           </div>
         </div>
         <div class="flex items-center gap-3 flex-wrap">
+          <button id="btn-back-to-recap" type="button" class="hidden px-4 py-2.5 rounded-xl bg-[#16253b] hover:bg-[#223859] text-[#f2cf7e] font-bold text-xs sm:text-sm cursor-pointer">
+            ← Kembali ke Daftar Rekap
+          </button>
           <button id="btn-toggle-review" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm cursor-pointer">
             Lihat Rincian & Saran Kunci Jawaban
           </button>
@@ -886,7 +1026,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     /**
      * INISIALISASI CLOUD DATABASE UNTUK PEMBATASAN 1 EMAIL = 1 KALI PENGERJAAN
@@ -896,6 +1036,24 @@
     let auth = null;
     let currentUser = null;
     let cachedExistingRecord = null;
+    let allRecapRecords = [];
+    const TEACHER_RECAP_PIN = '1988';
+
+    /**
+     * KONFIGURASI DATABASE GOOGLE SPREADSHEET (APPS SCRIPT WEB APP URL)
+     * Anda dapat menempelkan URL Web App Google Apps Script di bawah ini secara permanen
+     * atau menyimpannya langsung melalui menu Rekap Nilai (PIN 1988).
+     */
+    const DEFAULT_GSHEET_WEBAPP_URL = '';
+    const GSHEET_URL_STORAGE_KEY = 'lkpd_kik_gsheet_webapp_url';
+
+    function getGoogleSheetUrl() {
+      try {
+        const saved = localStorage.getItem(GSHEET_URL_STORAGE_KEY);
+        if (saved && saved.trim().startsWith('https://')) return saved.trim();
+      } catch (e) {}
+      return DEFAULT_GSHEET_WEBAPP_URL.trim();
+    }
 
     try {
       if (typeof __firebase_config !== 'undefined' && __firebase_config) {
@@ -1125,709 +1283,214 @@
       const btnSendWa = document.getElementById('btn-send-wa');
       const judulInput = document.getElementById('lk21-judul');
 
-      // Sembunyikan alert blokir email saat pengguna mengetik email baru
-      loginEmailInput.addEventListener('input', () => {
-        document.getElementById('email-lock-alert').classList.add('hidden');
-        cachedExistingRecord = null;
-      });
+      // Kontrol Portal Rekap Guru (PIN: 1988)
+      const btnOpenTeacherPin = document.getElementById('btn-open-teacher-pin');
+      const btnClosePinModal = document.getElementById('btn-close-pin-modal');
+      const btnVerifyTeacherPin = document.getElementById('btn-verify-teacher-pin');
+      const teacherPinInput = document.getElementById('teacher-pin-input');
+      const btnRefreshRecap = document.getElementById('btn-refresh-recap');
+      const btnExportCsv = document.getElementById('btn-export-csv');
+      const btnExitRecap = document.getElementById('btn-exit-recap');
+      const recapSearchInput = document.getElementById('recap-search-input');
+      const btnBackToRecap = document.getElementById('btn-back-to-recap');
+      const gsheetWebhookInput = document.getElementById('gsheet-webhook-input');
+      const btnSaveGsheetUrl = document.getElementById('btn-save-gsheet-url');
 
-      // Lihat sertifikat lama bila email sudah terkunci
-      btnViewExistingCert.addEventListener('click', () => {
-        if (cachedExistingRecord) {
-          document.getElementById('start-screen').classList.add('hidden');
-          document.getElementById('result-screen').classList.remove('hidden');
-          renderCertificateFromData(cachedExistingRecord);
-        }
-      });
+      if (gsheetWebhookInput) {
+        gsheetWebhookInput.value = getGoogleSheetUrl();
+      }
 
-      // Penghitung karakter judul e-commerce (maks 60)
-      judulInput.addEventListener('input', () => {
-        const len = judulInput.value.length;
-        const counter = document.getElementById('char-counter');
-        counter.textContent = `${len} / 60 karakter`;
-        if (len >= 55) {
-          counter.className = 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+      if (btnSaveGsheetUrl) {
+        btnSaveGsheetUrl.addEventListener('click', async () => {
+          const urlVal = (gsheetWebhookInput?.value || '').trim();
+          if (urlVal && !urlVal.startsWith('https://script.google.com/')) {
+            showToast('URL harus berawalan https://script.google.com/...');
+            return;
+          }
+          try {
+            localStorage.setItem(GSHEET_URL_STORAGE_KEY, urlVal);
+          } catch (e) {}
+          showToast(urlVal ? 'URL Google Spreadsheet disimpan! Menyinkronkan data...' : 'URL Spreadsheet dikosongkan.');
+          await loadAllRecapRecords();
+        });
+      }
+
+      // Event PIN Guru & Dashboard Rekap
+      if (btnOpenTeacherPin) {
+        btnOpenTeacherPin.addEventListener('click', () => {
+          document.getElementById('teacher-pin-error')?.classList.add('hidden');
+          if (teacherPinInput) teacherPinInput.value = '';
+          document.getElementById('teacher-pin-modal')?.classList.remove('hidden');
+          setTimeout(() => teacherPinInput?.focus(), 100);
+        });
+      }
+
+      if (btnClosePinModal) {
+        btnClosePinModal.addEventListener('click', () => {
+          document.getElementById('teacher-pin-modal')?.classList.add('hidden');
+        });
+      }
+
+      const handleVerifyPin = async () => {
+        const enteredPin = (teacherPinInput?.value || '').trim();
+        if (enteredPin === TEACHER_RECAP_PIN) {
+          document.getElementById('teacher-pin-modal')?.classList.add('hidden');
+          document.getElementById('start-screen')?.classList.add('hidden');
+          document.getElementById('recap-screen')?.classList.remove('hidden');
+          await loadAllRecapRecords();
         } else {
-          counter.className = 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+          document.getElementById('teacher-pin-error')?.classList.remove('hidden');
         }
-      });
+      };
 
-      // Pantau progres pengisian semua kolom
+      if (btnVerifyTeacherPin) btnVerifyTeacherPin.addEventListener('click', handleVerifyPin);
+      if (teacherPinInput) {
+        teacherPinInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') handleVerifyPin();
+        });
+      }
+
+      if (btnRefreshRecap) btnRefreshRecap.addEventListener('click', loadAllRecapRecords);
+      if (btnExportCsv) btnExportCsv.addEventListener('click', exportRecapToCSV);
+      if (btnExitRecap) {
+        btnExitRecap.addEventListener('click', () => {
+          document.getElementById('recap-screen')?.classList.add('hidden');
+          document.getElementById('start-screen')?.classList.remove('hidden');
+        });
+      }
+      if (recapSearchInput) {
+        recapSearchInput.addEventListener('input', (e) => renderRecapTable(e.target.value));
+      }
+      if (btnBackToRecap) {
+        btnBackToRecap.addEventListener('click', () => {
+          document.getElementById('result-screen')?.classList.add('hidden');
+          document.getElementById('recap-screen')?.classList.remove('hidden');
+          btnBackToRecap.classList.add('hidden');
+        });
+      }
+
+      // Event Verifikasi Email & Mulai LKPD
+      if (btnStart) {
+        btnStart.addEventListener('click', handleStartExam);
+      }
+      if (loginEmailInput) {
+        loginEmailInput.addEventListener('input', () => {
+          document.getElementById('email-lock-alert')?.classList.add('hidden');
+        });
+      }
+      if (btnViewExistingCert) {
+        btnViewExistingCert.addEventListener('click', () => {
+          if (cachedExistingRecord) {
+            document.getElementById('start-screen')?.classList.add('hidden');
+            document.getElementById('result-screen')?.classList.remove('hidden');
+            renderCertificateFromData(cachedExistingRecord);
+          }
+        });
+      }
+
+      // Event Resume Lockdown
+      if (btnResume) {
+        btnResume.addEventListener('click', () => {
+          document.getElementById('violation-modal')?.classList.add('hidden');
+          enterFullScreenSafe();
+        });
+      }
+
+      // Penghitung karakter judul (maks 60)
+      if (judulInput) {
+        judulInput.addEventListener('input', () => {
+          const len = judulInput.value.length;
+          const counterEl = document.getElementById('char-counter');
+          if (counterEl) {
+            counterEl.textContent = `${len} / 60 karakter`;
+            counterEl.className = len >= 55
+              ? 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800'
+              : 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+          }
+        });
+      }
+
+      // Tracking Progress Bar Real-time
       document.querySelectorAll('.track-input').forEach(el => {
         el.addEventListener('input', updateProgressBar);
         el.addEventListener('change', updateProgressBar);
       });
 
-      // Mulai Ujian / LKPD setelah verifikasi email tunggal
-      btnStart.addEventListener('click', verifyEmailAndStart);
+      // Tombol Kirim & Konfirmasi
+      if (btnSubmit) {
+        btnSubmit.addEventListener('click', () => {
+          const nameVal = (document.getElementById('student-name')?.value || '').trim();
+          const classVal = (document.getElementById('student-class')?.value || '').trim();
+          const absentVal = (document.getElementById('student-absent')?.value || '').trim();
 
-      // Kembali ke layar penuh setelah peringatan pelanggaran
-      btnResume.addEventListener('click', () => {
-        document.getElementById('violation-modal').classList.add('hidden');
-        requestFullScreenSafe();
-      });
+          if (!nameVal || !classVal || !absentVal) {
+            showToast('Harap lengkapi Nama Lengkap, Kelas, dan Nomor Absen terlebih dahulu!');
+            document.getElementById('student-name')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
 
-      // Tombol Kirim LKPD
-      btnSubmit.addEventListener('click', () => {
-        const name = document.getElementById('student-name').value.trim();
-        const cls = document.getElementById('student-class').value.trim();
-        const abs = document.getElementById('student-absent').value.trim();
+          const emptyCount = countEmptyInputs();
+          const confirmText = document.getElementById('confirm-submit-text');
+          if (confirmText) {
+            confirmText.textContent = emptyCount > 0
+              ? `Masih terdapat ${emptyCount} kolom jawaban yang belum terisi. Apakah Anda yakin ingin mengirim jawaban sekarang?`
+              : 'Seluruh kolom telah terisi. Apakah Anda yakin ingin mengirim jawaban sekarang untuk diterbitkan sertifikatnya?';
+          }
+          document.getElementById('confirm-submit-modal')?.classList.remove('hidden');
+        });
+      }
 
-        if (!name || !cls || !abs) {
-          showToast('Harap lengkapi Nama Lengkap, Kelas, dan Nomor Absen pada Bagian C terlebih dahulu!');
-          document.getElementById('student-name').focus();
-          return;
-        }
+      if (btnCancelSubmit) {
+        btnCancelSubmit.addEventListener('click', () => {
+          document.getElementById('confirm-submit-modal')?.classList.add('hidden');
+        });
+      }
 
-        const emptyFields = countEmptyFields();
-        const confirmText = document.getElementById('confirm-submit-text');
-        if (emptyFields > 0) {
-          confirmText.innerHTML = `Masih terdapat <strong>${emptyFields} kolom isian</strong> yang belum terisi. Apakah Anda yakin ingin mengirim jawaban sekarang? Jawaban akan langsung dinilai dan sertifikat hasil diterbitkan.`;
-        } else {
-          confirmText.innerHTML = `Seluruh kolom isian telah terisi dengan baik. Kirim jawaban sekarang untuk mengevaluasi hasil dan menerbitkan <strong>Sertifikat Capaian Kompetensi</strong> Anda?`;
-        }
-        document.getElementById('confirm-submit-modal').classList.remove('hidden');
-      });
+      if (btnConfirmSubmit) {
+        btnConfirmSubmit.addEventListener('click', async () => {
+          document.getElementById('confirm-submit-modal')?.classList.add('hidden');
+          await finalizeAndEvaluate('Dikumpulkan secara mandiri oleh peserta didik.');
+        });
+      }
 
-      btnCancelSubmit.addEventListener('click', () => {
-        document.getElementById('confirm-submit-modal').classList.add('hidden');
-      });
+      if (btnToggleReview) {
+        btnToggleReview.addEventListener('click', () => {
+          const panel = document.getElementById('review-panel');
+          if (panel) {
+            panel.classList.toggle('hidden');
+            btnToggleReview.textContent = panel.classList.contains('hidden')
+              ? 'Lihat Rincian & Saran Kunci Jawaban'
+              : 'Sembunyikan Rincian Jawaban';
+          }
+        });
+      }
 
-      btnConfirmSubmit.addEventListener('click', () => {
-        document.getElementById('confirm-submit-modal').classList.add('hidden');
-        appState.submissionReason = 'Dikumpulkan secara mandiri oleh peserta didik.';
-        finalizeAndEvaluate();
-      });
-
-      // Toggle Review Kunci Jawaban
-      btnToggleReview.addEventListener('click', () => {
-        const panel = document.getElementById('review-panel');
-        panel.classList.toggle('hidden');
-        btnToggleReview.textContent = panel.classList.contains('hidden')
-          ? 'Lihat Rincian & Saran Kunci Jawaban'
-          : 'Sembunyikan Rincian Jawaban';
-      });
-
-      // Kirim Hasil Sertifikat ke WhatsApp
       if (btnSendWa) {
         btnSendWa.addEventListener('click', () => {
           if (appState.latestCertificateData) {
-            triggerWhatsAppShare(appState.latestCertificateData);
+            openWhatsAppReport(appState.latestCertificateData);
           }
         });
       }
-
-      // Inisialisasi status awal progress bar
-      updateProgressBar();
     });
 
     /**
-     * PENGHITUNG PROGRES PENGISIAN LKPD REAL-TIME
+     * HELPER UI: TOAST NOTIFIKASI & ESCAPE HTML
      */
-    function updateProgressBar() {
-      const inputs = Array.from(document.querySelectorAll('.track-input'));
-      if (!inputs.length) return;
-      const filled = inputs.filter(el => el.value && el.value.trim().length > 0).length;
-      const pct = Math.round((filled / inputs.length) * 100);
-      const bar = document.getElementById('completion-progress');
-      if (bar) bar.style.width = `${pct}%`;
-    }
-
-    /**
-     * NORMALISASI KUNCI EMAIL UNTUK PENYIMPANAN CLOUD & LOKAL
-     */
-    function normalizeEmailKey(email) {
-      return email.trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
-    }
-
-    /**
-     * CEK STATUS PENGGUNAAN EMAIL (CLOUD FIRESTORE + FALLBACK LOKAL)
-     */
-    async function checkExistingEmailAttempt(email) {
-      const emailKey = normalizeEmailKey(email);
-      const localKey = `lkpd_kik_cert_${emailKey}`;
-
-      // 1. Cek di Firestore Cloud (lintas perangkat)
-      if (db && currentUser) {
-        try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'lkpd_kik_attempts', emailKey);
-          const snap = await getDoc(docRef);
-          if (snap.exists()) {
-            const data = snap.data();
-            try { localStorage.setItem(localKey, JSON.stringify(data)); } catch (e) {}
-            return data;
-          }
-        } catch (err) {
-          // Lanjut ke pengecekan penyimpanan lokal jika offline
-        }
+    function showToast(message) {
+      let toast = document.getElementById('app-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'app-toast';
+        toast.className = 'fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-slate-700 transition-opacity duration-300';
+        document.body.appendChild(toast);
       }
-
-      // 2. Cek di LocalStorage perangkat
-      try {
-        const localRaw = localStorage.getItem(localKey);
-        if (localRaw) {
-          return JSON.parse(localRaw);
-        }
-      } catch (e) {}
-
-      return null;
-    }
-
-    /**
-     * SIMPAN HASIL PENGERJAAN EMAIL AGAR TIDAK BISA DIULANG
-     */
-    async function lockEmailAttemptRecord(email, recordPayload) {
-      const emailKey = normalizeEmailKey(email);
-      const localKey = `lkpd_kik_cert_${emailKey}`;
-
-      try {
-        localStorage.setItem(localKey, JSON.stringify(recordPayload));
-      } catch (e) {}
-
-      if (db && currentUser) {
-        try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'lkpd_kik_attempts', emailKey);
-          await setDoc(docRef, recordPayload);
-        } catch (err) {
-          // Tersimpan di lokal bila koneksi terputus
-        }
-      }
-    }
-
-    /**
-     * VERIFIKASI EMAIL SEBELUM MEMULAI SESI UJIAN
-     */
-    async function verifyEmailAndStart() {
-      const emailInput = document.getElementById('login-student-email');
-      const rawEmail = emailInput.value.trim().toLowerCase();
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-      if (!rawEmail || !emailRegex.test(rawEmail)) {
-        showToast('Masukkan alamat email yang valid (contoh: nama.siswa@gmail.com) terlebih dahulu!');
-        emailInput.focus();
-        return;
-      }
-
-      const btnStart = document.getElementById('btn-start-exam');
-      const btnStartText = document.getElementById('btn-start-text');
-      btnStart.disabled = true;
-      btnStartText.textContent = 'Memeriksa Riwayat Email...';
-
-      const existingRecord = await checkExistingEmailAttempt(rawEmail);
-
-      if (existingRecord) {
-        btnStart.disabled = false;
-        btnStartText.textContent = 'Verifikasi Email & Mulai LKPD';
-        cachedExistingRecord = existingRecord;
-
-        const lockAlert = document.getElementById('email-lock-alert');
-        const lockDetail = document.getElementById('email-lock-detail');
-        lockDetail.innerHTML = `Email <strong>${rawEmail}</strong> telah digunakan atas nama <strong>${existingRecord.studentName}</strong> (${existingRecord.studentClass}) dengan nilai akhir <strong>${existingRecord.finalScore}</strong>. Satu email hanya diperbolehkan mengerjakan 1 kali.`;
-        lockAlert.classList.remove('hidden');
-        showToast('Email ini sudah pernah digunakan dan dibatasi untuk mengulang.');
-        return;
-      }
-
-      btnStart.disabled = false;
-      btnStartText.textContent = 'Verifikasi Email & Mulai LKPD';
-      appState.studentEmail = rawEmail;
-      appState.teacherWaNumber = (document.getElementById('teacher-wa-target')?.value || '').trim();
-      document.getElementById('student-email-readonly').value = rawEmail;
-      startLockdownSession();
-    }
-
-    /**
-     * MEMULAI SESI LOCKDOWN & FULLSCREEN
-     */
-    function startLockdownSession() {
-      appState.isStarted = true;
-      document.getElementById('start-screen').classList.add('hidden');
-      document.getElementById('workspace-screen').classList.remove('hidden');
-
-      requestFullScreenSafe();
-      startTimer();
-      attachSecurityListeners();
-    }
-
-    function requestFullScreenSafe() {
-      const elem = document.documentElement;
-      if (!document.fullscreenElement) {
-        if (elem.requestFullscreen) {
-          elem.requestFullscreen().catch(() => {});
-        } else if (elem.webkitRequestFullscreen) {
-          elem.webkitRequestFullscreen();
-        }
-      }
-    }
-
-    /**
-     * SISTEM KEAMANAN ANTI-KELUAR APLIKASI (MAKSIMAL 3 PERINGATAN)
-     */
-    function attachSecurityListeners() {
-      // 1. Deteksi perpindahan tab atau minimize browser
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden && appState.isStarted && !appState.isSubmitted) {
-          triggerSecurityViolation('Anda berpindah tab atau meminimalkan jendela browser.');
-        }
-      });
-
-      // 2. Deteksi jendela kehilangan fokus (klik aplikasi lain / Alt+Tab)
-      window.addEventListener('blur', () => {
-        if (appState.isStarted && !appState.isSubmitted) {
-          setTimeout(() => {
-            if (!document.hasFocus() && appState.isStarted && !appState.isSubmitted) {
-              triggerSecurityViolation('Fokus layar berpindah ke luar jendela aplikasi LKPD.');
-            }
-          }, 250);
-        }
-      });
-
-      // 3. Deteksi keluar dari mode layar penuh (ESC / tombol keluar fullscreen)
-      document.addEventListener('fullscreenchange', () => {
-        if (!document.fullscreenElement && appState.isStarted && !appState.isSubmitted) {
-          triggerSecurityViolation('Anda keluar dari Mode Layar Penuh (Fullscreen).');
-        }
-      });
-
-      // 4. Blokir tombol pintas umum keluar/refresh/inspect
-      document.addEventListener('keydown', (e) => {
-        if (!appState.isStarted || appState.isSubmitted) return;
-        if (
-          e.key === 'F12' ||
-          (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
-          (e.ctrlKey && ['u', 's', 'p'].includes(e.key.toLowerCase()))
-        ) {
-          e.preventDefault();
-          showToast('Pintasan keyboard dinonaktifkan selama sesi pengerjaan berlangsung.');
-        }
-      });
-
-      // 5. Blokir klik kanan
-      document.addEventListener('contextmenu', (e) => {
-        if (appState.isStarted && !appState.isSubmitted) {
-          e.preventDefault();
-        }
-      });
-    }
-
-    function triggerSecurityViolation(reasonDetail) {
-      const now = Date.now();
-      // Debounce 1.5 detik agar satu peristiwa tidak dihitung ganda
-      if (now - appState.lastViolationTimestamp < 1500) return;
-      appState.lastViolationTimestamp = now;
-
-      appState.violations += 1;
-      const countEl = document.getElementById('violation-count-display');
-      const badgeEl = document.getElementById('security-badge');
-      countEl.textContent = appState.violations;
-
-      if (appState.violations === 1) {
-        badgeEl.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold';
-      } else if (appState.violations >= 2) {
-        badgeEl.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold';
-      }
-
-      // JIKA MELANGGAR 3 KALI -> OTOMATIS SIMPAN & NILAI JAWABAN
-      if (appState.violations >= appState.maxViolations) {
-        document.getElementById('violation-modal').classList.add('hidden');
-        document.getElementById('confirm-submit-modal').classList.add('hidden');
-        appState.submissionReason = `Dikunci & dikumpulkan otomatis oleh sistem karena mencapai batas maksimal pelanggaran keamanan (3/3): ${reasonDetail}`;
-        finalizeAndEvaluate();
-        return;
-      }
-
-      // Tampilkan peringatan ke-1 atau ke-2
-      const titleEl = document.getElementById('violation-title');
-      const msgEl = document.getElementById('violation-message');
-      titleEl.textContent = `PERINGATAN KEAMANAN ${appState.violations}/${appState.maxViolations}`;
-      msgEl.innerHTML = `<strong>Deteksi:</strong> ${reasonDetail}<br><br>Ini adalah peringatan ke-<strong>${appState.violations}</strong> dari maksimal <strong>3 kali</strong>. Jika melanggar sekali lagi pada peringatan ke-3, jawaban Anda akan otomatis tersimpan dan ujian berakhir!`;
-      document.getElementById('violation-modal').classList.remove('hidden');
-    }
-
-    /**
-     * TIMER PENGERJAAN (2 x 45 MENIT)
-     */
-    function startTimer() {
-      const display = document.getElementById('timer-display');
-      appState.timerInterval = setInterval(() => {
-        if (appState.isSubmitted) {
-          clearInterval(appState.timerInterval);
-          return;
-        }
-        appState.timeRemaining -= 1;
-        const mins = Math.floor(Math.max(0, appState.timeRemaining) / 60);
-        const secs = Math.max(0, appState.timeRemaining) % 60;
-        display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
-        if (appState.timeRemaining <= 300) {
-          display.classList.add('text-rose-400');
-        }
-        if (appState.timeRemaining <= 0) {
-          clearInterval(appState.timerInterval);
-          appState.submissionReason = 'Waktu pengerjaan (2 × 45 menit) telah habis dan jawaban disimpan otomatis.';
-          finalizeAndEvaluate();
-        }
-      }, 1000);
-    }
-
-    function countEmptyFields() {
-      const inputs = Array.from(document.querySelectorAll('.track-input'));
-      return inputs.filter(el => !el.value || el.value.trim().length === 0).length;
-    }
-
-    /**
-     * MESIN EVALUATOR CERDAS LAYAKNYA GURU MANUSIA (HUMAN-LIKE SEMANTIC SCORER)
-     */
-    function evaluateSemanticResponse(userText, config) {
-      // Kasus khusus daftar kata kunci (5 item) yang dikirim sebagai Array
-      if (config.minCount) {
-        const filledCount = Array.isArray(userText)
-          ? userText.filter(item => String(item || '').trim().length >= 2).length
-          : 0;
-        const ratio = Math.min(1, filledCount / config.minCount);
-        return {
-          ratio,
-          status: ratio >= 0.8 ? 'Sangat Baik' : ratio >= 0.5 ? 'Cukup Baik' : 'Kurang Lengkap',
-          note: `Terisi ${filledCount} dari ${config.minCount} kata kunci pencarian yang diminta.`
-        };
-      }
-
-      const rawString = Array.isArray(userText) ? userText.join(' ') : String(userText || '');
-      const cleanText = rawString.trim();
-      if (!cleanText) {
-        return { ratio: 0, status: 'Kosong', note: 'Belum diisi oleh peserta didik.' };
-      }
-
-      const words = cleanText
-        .toLowerCase()
-        .replace(/[^\w\s-]/g, ' ')
-        .split(/\s+/)
-        .filter(w => w.length > 1);
-
-      const wordCount = words.length;
-
-      // Kasus khusus angka/harga
-      if (config.requireNumber) {
-        const hasDigit = /\d/.test(cleanText);
-        if (hasDigit) {
-          return { ratio: 1.0, status: 'Sangat Baik', note: 'Estimasi nominal harga tercantum dengan jelas.' };
-        }
-        return { ratio: 0.45, status: 'Perlu Dilengkapi', note: 'Sebaiknya cantumkan nominal angka harga secara spesifik.' };
-      }
-
-      // Evaluasi kedalaman kalimat & kemiripan konsep semantik
-      const lengthFactor = Math.min(1, wordCount / (config.minWords || 4));
-      let keywordHits = 0;
-
-      if (config.keywords && config.keywords.length > 0) {
-        config.keywords.forEach(kw => {
-          if (cleanText.toLowerCase().includes(kw.toLowerCase())) {
-            keywordHits += 1;
-          }
-        });
-      }
-
-      // Guru manusia menghargai jawaban yang relevan meskipun memakai sinonim/bahasa sendiri
-      const expectedHits = Math.max(1, Math.min(3, Math.ceil((config.keywords?.length || 0) * 0.2)));
-      const semanticFactor = config.keywords && config.keywords.length > 0
-        ? Math.min(1, (keywordHits / expectedHits) * 0.85 + (wordCount >= (config.minWords || 4) ? 0.25 : 0.1))
-        : 1.0;
-
-      // Gabungan proporsional antara kelengkapan argumen dan relevansi konsep
-      let combinedRatio = (lengthFactor * 0.45) + (semanticFactor * 0.55);
-
-      // Bonus kelayakan manusiawi bila siswa menulis argumen substantif
-      if (wordCount >= (config.minWords || 4) && combinedRatio >= 0.65) {
-        combinedRatio = Math.min(1.0, combinedRatio + 0.12);
-      }
-      if (wordCount >= 2 && combinedRatio < 0.45) {
-        combinedRatio = 0.45; // Apresiasi usaha menjawab relevan
-      }
-
-      const finalRatio = Math.max(0, Math.min(1, combinedRatio));
-      let status = 'Perlu Penguatan';
-      let note = 'Jawaban masih terlalu singkat, perlu diperkaya dengan alasan dan detail produk.';
-
-      if (finalRatio >= 0.85) {
-        status = 'Sangat Tepat';
-        note = 'Konsep jawaban sudah sangat selaras dengan rubrik penilaian dan konteks produk.';
-      } else if (finalRatio >= 0.65) {
-        status = 'Baik / Mendekati';
-        note = 'Inti gagasan sudah sesuai dengan arah kunci jawaban, dapat dipertajam lagi detailnya.';
-      } else if (finalRatio >= 0.45) {
-        status = 'Cukup';
-        note = 'Sudah mencoba menjawab sesuai topik, namun penjelasan masih perlu diperluas.';
-      }
-
-      return { ratio: finalRatio, status, note };
-    }
-
-    /**
-     * FINALISASI PENGUMPULAN, HITUNG NILAI & TERBITKAN SERTIFIKAT
-     */
-    async function finalizeAndEvaluate() {
-      if (appState.isSubmitted) return;
-      appState.isSubmitted = true;
-      clearInterval(appState.timerInterval);
-
-      // Keluar dari fullscreen agar sertifikat nyaman dilihat & dicetak
-      if (document.fullscreenElement && document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
-
-      // Ambil seluruh isian peserta didik
-      const studentName = document.getElementById('student-name').value.trim() || 'Peserta Didik KIK';
-      const studentClass = document.getElementById('student-class').value.trim() || 'Fase F';
-      const studentAbsent = document.getElementById('student-absent').value.trim() || '-';
-      const workDate = document.getElementById('work-date').value.trim() || getFormattedIndonesianExamDate();
-      const productName = document.getElementById('lk11-nama').value.trim() || 'Produk Kemasan Kreatif';
-
-      const responses = {
-        pemantik: document.getElementById('q-pemantik').value,
-        lk11_nama: document.getElementById('lk11-nama').value,
-        lk11_jenis: document.getElementById('lk11-jenis').value,
-        lk11_keunggulan: document.getElementById('lk11-keunggulan').value,
-        lk11_target: document.getElementById('lk11-target').value,
-        lk11_harga: document.getElementById('lk11-harga').value,
-        lk11_alasan: document.getElementById('lk11-alasan').value,
-        lk12_ec1: `${document.getElementById('lk12-ec1-nama').value} — ${document.getElementById('lk12-ec1-alasan').value}`.replace(/^ — $/, ''),
-        lk12_ec2: `${document.getElementById('lk12-ec2-nama').value} — ${document.getElementById('lk12-ec2-alasan').value}`.replace(/^ — $/, ''),
-        lk12_ms1: `${document.getElementById('lk12-ms1-nama').value} — ${document.getElementById('lk12-ms1-alasan').value}`.replace(/^ — $/, ''),
-        lk12_ms2: `${document.getElementById('lk12-ms2-nama').value} — ${document.getElementById('lk12-ms2-alasan').value}`.replace(/^ — $/, ''),
-        lk13_analisis: [
-          document.getElementById('lk13-target').value,
-          document.getElementById('lk13-pesan').value,
-          document.getElementById('lk13-visual').value,
-          document.getElementById('lk13-kecocokan').value
-        ].filter(Boolean).join(' '),
-        lk21_judul: document.getElementById('lk21-judul').value,
-        lk21_deskripsi: document.getElementById('lk21-deskripsi').value,
-        lk21_keywords: [
-          document.getElementById('lk21-kw1').value,
-          document.getElementById('lk21-kw2').value,
-          document.getElementById('lk21-kw3').value,
-          document.getElementById('lk21-kw4').value,
-          document.getElementById('lk21-kw5').value
-        ],
-        lk21_foto: document.getElementById('lk21-foto').value,
-        lk22_ads_copy: [
-          document.getElementById('lk22-platform').value,
-          document.getElementById('lk22-caption').value,
-          document.getElementById('lk22-tag1').value,
-          document.getElementById('lk22-tag2').value,
-          document.getElementById('lk22-tag3').value,
-          document.getElementById('lk22-tag4').value,
-          document.getElementById('lk22-tag5').value
-        ].filter(Boolean).join(' '),
-        lk22_cta_visual: `${document.getElementById('lk22-cta').value} ${document.getElementById('lk22-visual').value}`.trim(),
-        lk23_strategi: [
-          document.getElementById('lk23-audiens').value,
-          document.getElementById('lk23-jenis').value,
-          document.getElementById('lk23-anggaran').value,
-          document.getElementById('lk23-metrik').value,
-          document.getElementById('lk23-alasan').value
-        ].filter(Boolean).join(' ')
-      };
-
-      // Hitung skor Kegiatan 1 (Memahami) & Kegiatan 2 (Mengaplikasi)
-      const k1Keys = ['pemantik', 'lk11_nama', 'lk11_jenis', 'lk11_keunggulan', 'lk11_target', 'lk11_harga', 'lk11_alasan', 'lk12_ec1', 'lk12_ec2', 'lk12_ms1', 'lk12_ms2', 'lk13_analisis'];
-      const k2Keys = ['lk21_judul', 'lk21_deskripsi', 'lk21_keywords', 'lk21_foto', 'lk22_ads_copy', 'lk22_cta_visual', 'lk23_strategi'];
-
-      let k1Earned = 0, k1Max = 0;
-      let k2Earned = 0, k2Max = 0;
-      const reviewItems = [];
-
-      Object.keys(teacherReference).forEach(key => {
-        const cfg = teacherReference[key];
-        const evalRes = evaluateSemanticResponse(responses[key], cfg);
-        const earned = evalRes.ratio * cfg.weight;
-
-        if (k1Keys.includes(key)) {
-          k1Earned += earned;
-          k1Max += cfg.weight;
-        } else if (k2Keys.includes(key)) {
-          k2Earned += earned;
-          k2Max += cfg.weight;
-        }
-
-        const displayAnswer = Array.isArray(responses[key])
-          ? responses[key].filter(Boolean).join(', ')
-          : (responses[key] || '').trim();
-
-        reviewItems.push({
-          label: cfg.label,
-          userAnswer: displayAnswer || '(Tidak diisi)',
-          referenceText: cfg.referenceText,
-          scorePct: Math.round(evalRes.ratio * 100),
-          status: evalRes.status,
-          note: evalRes.note
-        });
-      });
-
-      const scoreK1 = Math.round((k1Earned / k1Max) * 100);
-      const scoreK2 = Math.round((k2Earned / k2Max) * 100);
-      const rawTotal = Math.round(((k1Earned + k2Earned) / (k1Max + k2Max)) * 100);
-
-      // Penalti integritas ringan jika terjadi pelanggaran fokus
-      const penalty = appState.violations * 3;
-      const finalScore = Math.max(0, Math.min(100, rawTotal - penalty));
-
-      // Tentukan Predikat & Catatan Evaluator
-      let predicate = 'Perlu Bimbingan';
-      let feedback = 'Rancangan pemasaran digital masih memerlukan kelengkapan analisis produk, kata kunci SEO, dan strategi iklan yang lebih terarah.';
-
-      if (finalScore >= 90) {
-        predicate = 'Sangat Kompeten (A)';
-        feedback = 'Luar biasa! Anda mampu menganalisis peluang pasar secara tajam serta merancang listing e-commerce dan strategi social media ads yang sangat aplikatif dan persuasif.';
-      } else if (finalScore >= 80) {
-        predicate = 'Kompeten (B+)';
-        feedback = 'Sangat baik! Rancangan strategi pemasaran digital Anda sudah sistematis, relevan dengan target pasar, dan memenuhi kaidah optimalisasi e-commerce maupun iklan media sosial.';
-      } else if (finalScore >= 70) {
-        predicate = 'Cukup Kompeten (B)';
-        feedback = 'Baik! Konsep dasar pemasaran digital sudah dipahami dengan cukup tepat, tingkatkan lagi ketajaman copywriting, kata kunci SEO, dan rincian metrik evaluasi iklan.';
-      }
-
-      // Nomor Sertifikat Unik
-      const randomCode = Math.floor(1000 + Math.random() * 9000);
-      const certNumber = `Nomor: KIK/2026/LKPD-${randomCode}`;
-
-      const recordPayload = {
-        certNumber,
-        studentName,
-        studentClass,
-        studentAbsent,
-        studentEmail: appState.studentEmail,
-        productName,
-        workDate,
-        finalScore,
-        predicate,
-        scoreK1,
-        scoreK2,
-        violations: appState.violations,
-        feedback,
-        submissionReason: appState.submissionReason,
-        reviewItems,
-        submittedAt: new Date().toISOString()
-      };
-
-      // Simpan & kunci akun email agar tidak bisa mengulang
-      await lockEmailAttemptRecord(appState.studentEmail, recordPayload);
-
-      // Pindah ke Layar Sertifikat & Render Data
-      document.getElementById('workspace-screen').classList.add('hidden');
-      document.getElementById('result-screen').classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      renderCertificateFromData(recordPayload);
-      triggerWhatsAppShare(recordPayload);
-    }
-
-    /**
-     * FORMATTER NOMOR WA INDONESIA (08xx -> 628xx) & BUKA WHATSAPP OTOMATIS
-     */
-    function formatIndonesianWaNumber(rawPhone) {
-      let digits = (rawPhone || '').replace(/\D/g, '');
-      if (!digits) return '';
-      if (digits.startsWith('0')) {
-        digits = '62' + digits.slice(1);
-      } else if (digits.startsWith('8')) {
-        digits = '62' + digits;
-      }
-      return digits;
-    }
-
-    function triggerWhatsAppShare(data) {
-      const waTarget = formatIndonesianWaNumber(appState.teacherWaNumber);
-      const messageLines = [
-        `*SERTIFIKAT CAPAIAN KOMPETENSI — LKPD DIGITAL KIK*`,
-        `${data.certNumber}`,
-        `------------------------------------`,
-        `• *Nama Lengkap:* ${data.studentName}`,
-        `• *Kelas / Absen:* ${data.studentClass} / No. ${data.studentAbsent}`,
-        `• *Email Terdaftar:* ${data.studentEmail}`,
-        `• *Produk Kreatif:* ${data.productName}`,
-        `• *Tanggal Ujian:* ${data.workDate}`,
-        `------------------------------------`,
-        `• *Nilai Akhir:* *${data.finalScore}* (${data.predicate})`,
-        `• *Kegiatan 1 (Memahami):* ${data.scoreK1}/100`,
-        `• *Kegiatan 2 (Mengaplikasi):* ${data.scoreK2}/100`,
-        `• *Integritas Fokus:* ${data.violations} Pelanggaran`,
-        `------------------------------------`,
-        `Guru Mapel: *A. Rahman, S.Kom., Gr.*`
-      ];
-
-      const encodedText = encodeURIComponent(messageLines.join('\n'));
-      const waUrl = waTarget
-        ? `https://wa.me/${waTarget}?text=${encodedText}`
-        : `https://wa.me/?text=${encodedText}`;
-
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    /**
-     * RENDER DATA SERTIFIKAT KE LAYAR (BAIK BARU MAUPUN RIWAYAT EMAIL TERKUNCI)
-     */
-    function renderCertificateFromData(data) {
-      appState.latestCertificateData = data;
-      document.getElementById('cert-number').textContent = data.certNumber;
-      document.getElementById('cert-student-name').textContent = data.studentName;
-      document.getElementById('cert-student-class').textContent = data.studentClass;
-      document.getElementById('cert-student-absent').textContent = data.studentAbsent;
-      document.getElementById('cert-student-email').textContent = data.studentEmail || appState.studentEmail || '-';
-      document.getElementById('cert-product-name').textContent = `“${data.productName}”`;
-      document.getElementById('cert-final-score').textContent = data.finalScore;
-      document.getElementById('cert-predicate').textContent = data.predicate;
-
-      document.getElementById('cert-score-k1').textContent = `${data.scoreK1} / 100`;
-      document.getElementById('cert-bar-k1').style.width = `${data.scoreK1}%`;
-      document.getElementById('cert-score-k2').textContent = `${data.scoreK2} / 100`;
-      document.getElementById('cert-bar-k2').style.width = `${data.scoreK2}%`;
-
-      const integrityEl = document.getElementById('cert-integrity-status');
-      if (data.violations === 0) {
-        integrityEl.textContent = 'Bersih (0 Pelanggaran)';
-        integrityEl.className = 'text-emerald-700 font-bold';
-      } else {
-        integrityEl.textContent = `${data.violations} Pelanggaran Fokus`;
-        integrityEl.className = 'text-rose-700 font-bold';
-      }
-
-      document.getElementById('cert-date').textContent = data.workDate;
-      document.getElementById('cert-sign-date').textContent = `Diterbitkan pada ${data.workDate}`;
-      document.getElementById('cert-feedback').textContent = data.feedback;
-      document.getElementById('submission-meta-info').textContent = data.submissionReason || 'Status pengumpulan tercatat oleh sistem.';
-
-      // Render rincian analisis & perbandingan kunci jawaban
-      const container = document.getElementById('review-details-container');
-      container.innerHTML = '';
-      (data.reviewItems || []).forEach(item => {
-        const badgeColor = item.scorePct >= 80
-          ? 'bg-emerald-100 text-emerald-800'
-          : item.scorePct >= 55
-            ? 'bg-amber-100 text-amber-800'
-            : 'bg-rose-100 text-rose-800';
-
-        const card = document.createElement('div');
-        card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2';
-        card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-sm font-bold text-slate-900">${escapeHtml(item.label)}</h4>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeColor}">${item.status} (${item.scorePct}%)</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div class="p-3 rounded-xl bg-white border border-slate-200">
-              <p class="font-bold text-slate-500 uppercase mb-1">Jawaban Anda:</p>
-              <p class="text-slate-800 leading-relaxed">${escapeHtml(item.userAnswer)}</p>
-            </div>
-            <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100">
-              <p class="font-bold text-blue-800 uppercase mb-1">Acuan Kunci Jawaban Guru:</p>
-              <p class="text-slate-700 leading-relaxed">${escapeHtml(item.referenceText)}</p>
-            </div>
-          </div>
-          <p class="text-xs text-slate-600 italic">Catatan Evaluator: ${escapeHtml(item.note)}</p>
-        `;
-        container.appendChild(card);
-      });
+      toast.textContent = message;
+      toast.style.opacity = '1';
+      clearTimeout(toast._hideTimer);
+      toast._hideTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 3800);
     }
 
     function escapeHtml(str) {
@@ -1838,16 +1501,715 @@
         .replace(/"/g, '&quot;');
     }
 
-    function showToast(message) {
-      const existing = document.getElementById('custom-toast');
-      if (existing) existing.remove();
+    function sanitizeEmailKey(email) {
+      return email.trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+    }
 
-      const toast = document.createElement('div');
-      toast.id = 'custom-toast';
-      toast.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold border border-slate-700 flex items-center gap-2.5';
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${escapeHtml(message)}</span>`;
-      document.body.appendChild(toast);
-      setTimeout(() => toast.remove(), 3500);
+    /**
+     * CEK STATUS EMAIL (LOCALSTORAGE, GOOGLE SPREADSHEET & FIRESTORE)
+     */
+    async function checkEmailAlreadyUsed(email) {
+      const normalized = email.trim().toLowerCase();
+      const safeKey = sanitizeEmailKey(normalized);
+
+      // 1. Cek LocalStorage
+      try {
+        const localRaw = localStorage.getItem(`lkpd_kik_cert_${safeKey}`);
+        if (localRaw) {
+          return JSON.parse(localRaw);
+        }
+      } catch (e) {}
+
+      // 2. Cek Google Spreadsheet Web App
+      const gsheetUrl = getGoogleSheetUrl();
+      if (gsheetUrl) {
+        try {
+          const res = await fetch(`${gsheetUrl}?action=check&email=${encodeURIComponent(normalized)}`);
+          const json = await res.json();
+          if (json && json.exists && json.record) {
+            try {
+              localStorage.setItem(`lkpd_kik_cert_${safeKey}`, JSON.stringify(json.record));
+            } catch (e) {}
+            return json.record;
+          }
+        } catch (e) {}
+      }
+
+      // 3. Cek Firestore Cloud
+      if (db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'lkpd_kik_attempts', safeKey);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            const data = snap.data();
+            try {
+              localStorage.setItem(`lkpd_kik_cert_${safeKey}`, JSON.stringify(data));
+            } catch (e) {}
+            return data;
+          }
+        } catch (e) {}
+      }
+
+      return null;
+    }
+
+    /**
+     * MEMULAI UJIAN SETELAH VERIFIKASI EMAIL
+     */
+    async function handleStartExam() {
+      const emailInput = document.getElementById('login-student-email');
+      const waInput = document.getElementById('teacher-wa-target');
+      const btnStart = document.getElementById('btn-start-exam');
+      const btnStartText = document.getElementById('btn-start-text');
+
+      const email = (emailInput?.value || '').trim().toLowerCase();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Masukkan alamat email yang valid terlebih dahulu!');
+        emailInput?.focus();
+        return;
+      }
+
+      if (btnStart) btnStart.disabled = true;
+      if (btnStartText) btnStartText.textContent = 'Memeriksa Riwayat Email...';
+
+      const existing = await checkEmailAlreadyUsed(email);
+
+      if (btnStart) btnStart.disabled = false;
+      if (btnStartText) btnStartText.textContent = 'Verifikasi Email & Mulai LKPD';
+
+      if (existing) {
+        cachedExistingRecord = existing;
+        const alertBox = document.getElementById('email-lock-alert');
+        const detailEl = document.getElementById('email-lock-detail');
+        if (detailEl) {
+          detailEl.textContent = `Email ${email} tercatat atas nama ${existing.studentName} (${existing.studentClass}) dengan Nilai Akhir ${existing.finalScore}. Satu email hanya dapat mengerjakan 1 kali.`;
+        }
+        alertBox?.classList.remove('hidden');
+        return;
+      }
+
+      appState.studentEmail = email;
+      appState.teacherWaNumber = (waInput?.value || '').trim();
+      appState.isStarted = true;
+
+      const readonlyEmailEl = document.getElementById('student-email-readonly');
+      if (readonlyEmailEl) readonlyEmailEl.value = email;
+
+      document.getElementById('start-screen')?.classList.add('hidden');
+      document.getElementById('workspace-screen')?.classList.remove('hidden');
+
+      enterFullScreenSafe();
+      activateLockdownListeners();
+      startExamTimer();
+      updateProgressBar();
+    }
+
+    /**
+     * SISTEM KEAMANAN LOCKDOWN FOKUS (MAKSIMAL 3 PERINGATAN)
+     */
+    function enterFullScreenSafe() {
+      try {
+        const el = document.documentElement;
+        if (!document.fullscreenElement && el.requestFullscreen) {
+          el.requestFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function activateLockdownListeners() {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && appState.isStarted && !appState.isSubmitted) {
+          registerSecurityViolation('Terdeteksi berpindah tab atau meminimalkan jendela browser.');
+        }
+      });
+
+      window.addEventListener('blur', () => {
+        if (appState.isStarted && !appState.isSubmitted) {
+          registerSecurityViolation('Terdeteksi keluar dari fokus jendela aplikasi LKPD.');
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && appState.isStarted && !appState.isSubmitted) {
+          registerSecurityViolation('Terdeteksi keluar dari mode layar penuh (Fullscreen).');
+        }
+      });
+    }
+
+    async function registerSecurityViolation(reasonText) {
+      const now = Date.now();
+      if (now - appState.lastViolationTimestamp < 1500) return; // Debounce kejadian ganda bersamaan
+      appState.lastViolationTimestamp = now;
+
+      appState.violations += 1;
+      const countEl = document.getElementById('violation-count-display');
+      const badgeEl = document.getElementById('security-badge');
+      if (countEl) countEl.textContent = String(appState.violations);
+      if (badgeEl) {
+        badgeEl.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs font-bold';
+      }
+
+      if (appState.violations >= appState.maxViolations) {
+        document.getElementById('violation-modal')?.classList.add('hidden');
+        await finalizeAndEvaluate('Otomatis dikunci dan dikumpulkan sistem karena mencapai 3 kali pelanggaran keamanan.');
+        return;
+      }
+
+      const titleEl = document.getElementById('violation-title');
+      const msgEl = document.getElementById('violation-message');
+      if (titleEl) titleEl.textContent = `PERINGATAN KEAMANAN ${appState.violations}/3`;
+      if (msgEl) {
+        msgEl.textContent = `${reasonText} Harap tetap berada di dalam lembar kerja! Pada pelanggaran ke-3, jawaban Anda akan otomatis disimpan dan dinilai.`;
+      }
+      document.getElementById('violation-modal')?.classList.remove('hidden');
+    }
+
+    function startExamTimer() {
+      clearInterval(appState.timerInterval);
+      appState.timerInterval = setInterval(async () => {
+        if (appState.isSubmitted) {
+          clearInterval(appState.timerInterval);
+          return;
+        }
+        appState.timeRemaining -= 1;
+        if (appState.timeRemaining <= 0) {
+          appState.timeRemaining = 0;
+          clearInterval(appState.timerInterval);
+          await finalizeAndEvaluate('Waktu pengerjaan (90 menit) telah habis dan dikumpulkan otomatis.');
+        }
+        const mins = Math.floor(appState.timeRemaining / 60);
+        const secs = appState.timeRemaining % 60;
+        const timerEl = document.getElementById('timer-display');
+        if (timerEl) {
+          timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+      }, 1000);
+    }
+
+    function updateProgressBar() {
+      const inputs = Array.from(document.querySelectorAll('.track-input')).filter(el => !el.readOnly);
+      if (inputs.length === 0) return;
+      const filled = inputs.filter(el => (el.value || '').trim().length > 0).length;
+      const pct = Math.round((filled / inputs.length) * 100);
+      const bar = document.getElementById('completion-progress');
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    function countEmptyInputs() {
+      const inputs = Array.from(document.querySelectorAll('.track-input')).filter(el => !el.readOnly);
+      return inputs.filter(el => (el.value || '').trim().length === 0).length;
+    }
+
+    /**
+     * MESIN EVALUATOR CERDAS MIRIP GURU MANUSIA (HUMAN-LIKE SEMANTIC EVALUATOR)
+     */
+    function evaluateSemanticResponse(userText, config) {
+      const weight = config.weight || 5;
+
+      // Penanganan khusus array (misal 5 kata kunci)
+      if (config.minCount && Array.isArray(userText)) {
+        const validItems = userText.map(v => String(v || '').trim()).filter(v => v.length >= 2);
+        const ratio = Math.min(1, validItems.length / config.minCount);
+        const earned = Math.round(weight * ratio * 10) / 10;
+        return {
+          earned,
+          max: weight,
+          userSummary: validItems.length > 0 ? validItems.join(', ') : '(Tidak diisi)',
+          status: ratio >= 0.8 ? 'Sangat Baik' : ratio >= 0.4 ? 'Cukup Baik' : 'Perlu Dilengkapi'
+        };
+      }
+
+      const cleanText = String(userText || '').trim();
+      if (!cleanText) {
+        return {
+          earned: 0,
+          max: weight,
+          userSummary: '(Tidak diisi)',
+          status: 'Kosong'
+        };
+      }
+
+      const lower = cleanText.toLowerCase();
+      const words = lower.split(/\s+/).filter(Boolean);
+      let scoreRatio = 0.45; // Poin dasar menghargai usaha menjawab
+
+      // Bonus kelengkapan panjang kalimat (kedalaman elaborasi)
+      const minW = config.minWords || 3;
+      const lengthFactor = Math.min(1, words.length / minW);
+      scoreRatio += 0.25 * lengthFactor;
+
+      // Kecocokan konsep & kata kunci semantik
+      if (config.keywords && config.keywords.length > 0) {
+        const matched = config.keywords.filter(kw => lower.includes(kw));
+        const kwFactor = Math.min(1, matched.length / Math.min(4, config.keywords.length));
+        scoreRatio += 0.30 * kwFactor;
+      } else {
+        scoreRatio += 0.30 * lengthFactor;
+      }
+
+      if (config.requireNumber && /\d/.test(cleanText)) {
+        scoreRatio = Math.max(scoreRatio, 0.92);
+      }
+
+      if (config.maxChars && cleanText.length > config.maxChars) {
+        scoreRatio *= 0.85;
+      }
+
+      scoreRatio = Math.min(1, Math.max(0.25, scoreRatio));
+      const earned = Math.round(weight * scoreRatio * 10) / 10;
+
+      return {
+        earned,
+        max: weight,
+        userSummary: cleanText,
+        status: scoreRatio >= 0.8 ? 'Sangat Sesuai' : scoreRatio >= 0.6 ? 'Mendekati Konsep' : 'Perlu Penguatan'
+      };
+    }
+
+    /**
+     * PROSES FINALISASI, PENILAIAN, PENYIMPANAN DATABASE & PENERBITAN SERTIFIKAT
+     */
+    async function finalizeAndEvaluate(reason) {
+      if (appState.isSubmitted) return;
+      appState.isSubmitted = true;
+      appState.submissionReason = reason;
+      clearInterval(appState.timerInterval);
+
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+
+      const studentName = (document.getElementById('student-name')?.value || '').trim() || 'Peserta Didik';
+      const studentClass = (document.getElementById('student-class')?.value || '').trim() || '-';
+      const studentAbsent = (document.getElementById('student-absent')?.value || '').trim() || '-';
+      const workDate = (document.getElementById('work-date')?.value || '').trim() || getFormattedIndonesianExamDate();
+      const studentEmail = appState.studentEmail || (document.getElementById('student-email-readonly')?.value || '').trim().toLowerCase() || 'siswa@sekolah.sch.id';
+
+      // Ambil seluruh jawaban siswa
+      const answers = {
+        pemantik: document.getElementById('q-pemantik')?.value || '',
+        lk11_nama: document.getElementById('lk11-nama')?.value || '',
+        lk11_jenis: document.getElementById('lk11-jenis')?.value || '',
+        lk11_keunggulan: document.getElementById('lk11-keunggulan')?.value || '',
+        lk11_target: document.getElementById('lk11-target')?.value || '',
+        lk11_harga: document.getElementById('lk11-harga')?.value || '',
+        lk11_alasan: document.getElementById('lk11-alasan')?.value || '',
+        lk12_ec1: `${document.getElementById('lk12-ec1-nama')?.value || ''} — ${document.getElementById('lk12-ec1-alasan')?.value || ''}`.replace(/^ — $/, ''),
+        lk12_ec2: `${document.getElementById('lk12-ec2-nama')?.value || ''} — ${document.getElementById('lk12-ec2-alasan')?.value || ''}`.replace(/^ — $/, ''),
+        lk12_ms1: `${document.getElementById('lk12-ms1-nama')?.value || ''} — ${document.getElementById('lk12-ms1-alasan')?.value || ''}`.replace(/^ — $/, ''),
+        lk12_ms2: `${document.getElementById('lk12-ms2-nama')?.value || ''} — ${document.getElementById('lk12-ms2-alasan')?.value || ''}`.replace(/^ — $/, ''),
+        lk13_analisis: [
+          document.getElementById('lk13-target')?.value || '',
+          document.getElementById('lk13-pesan')?.value || '',
+          document.getElementById('lk13-visual')?.value || '',
+          document.getElementById('lk13-kecocokan')?.value || ''
+        ].filter(Boolean).join(' | '),
+        lk21_judul: document.getElementById('lk21-judul')?.value || '',
+        lk21_deskripsi: document.getElementById('lk21-deskripsi')?.value || '',
+        lk21_keywords: [
+          document.getElementById('lk21-kw1')?.value || '',
+          document.getElementById('lk21-kw2')?.value || '',
+          document.getElementById('lk21-kw3')?.value || '',
+          document.getElementById('lk21-kw4')?.value || '',
+          document.getElementById('lk21-kw5')?.value || ''
+        ],
+        lk21_foto: document.getElementById('lk21-foto')?.value || '',
+        lk22_ads_copy: [
+          document.getElementById('lk22-platform')?.value || '',
+          document.getElementById('lk22-caption')?.value || '',
+          [
+            document.getElementById('lk22-tag1')?.value,
+            document.getElementById('lk22-tag2')?.value,
+            document.getElementById('lk22-tag3')?.value,
+            document.getElementById('lk22-tag4')?.value,
+            document.getElementById('lk22-tag5')?.value
+          ].filter(Boolean).map(t => `#${t.replace(/^#/, '')}`).join(' ')
+        ].filter(Boolean).join(' | '),
+        lk22_cta_visual: [
+          document.getElementById('lk22-cta')?.value || '',
+          document.getElementById('lk22-visual')?.value || ''
+        ].filter(Boolean).join(' | '),
+        lk23_strategi: [
+          document.getElementById('lk23-audiens')?.value || '',
+          document.getElementById('lk23-jenis')?.value || '',
+          document.getElementById('lk23-anggaran')?.value || '',
+          document.getElementById('lk23-metrik')?.value || '',
+          document.getElementById('lk23-alasan')?.value || ''
+        ].filter(Boolean).join(' | ')
+      };
+
+      const k1Keys = ['pemantik', 'lk11_nama', 'lk11_jenis', 'lk11_keunggulan', 'lk11_target', 'lk11_harga', 'lk11_alasan', 'lk12_ec1', 'lk12_ec2', 'lk12_ms1', 'lk12_ms2', 'lk13_analisis'];
+      const k2Keys = ['lk21_judul', 'lk21_deskripsi', 'lk21_keywords', 'lk21_foto', 'lk22_ads_copy', 'lk22_cta_visual', 'lk23_strategi'];
+
+      let earnedK1 = 0, maxK1 = 0;
+      let earnedK2 = 0, maxK2 = 0;
+      const reviewItems = [];
+
+      k1Keys.forEach(k => {
+        const res = evaluateSemanticResponse(answers[k], teacherReference[k]);
+        earnedK1 += res.earned;
+        maxK1 += res.max;
+        reviewItems.push({ ...res, label: teacherReference[k].label, ref: teacherReference[k].referenceText });
+      });
+
+      k2Keys.forEach(k => {
+        const res = evaluateSemanticResponse(answers[k], teacherReference[k]);
+        earnedK2 += res.earned;
+        maxK2 += res.max;
+        reviewItems.push({ ...res, label: teacherReference[k].label, ref: teacherReference[k].referenceText });
+      });
+
+      const scoreK1 = maxK1 > 0 ? Math.round((earnedK1 / maxK1) * 100) : 0;
+      const scoreK2 = maxK2 > 0 ? Math.round((earnedK2 / maxK2) * 100) : 0;
+      const rawFinal = Math.round(((earnedK1 + earnedK2) / (maxK1 + maxK2)) * 100);
+      const penalty = appState.violations * 3;
+      const finalScore = Math.max(0, Math.min(100, rawFinal - penalty));
+
+      let predicate = 'Perlu Pendampingan';
+      let feedback = 'Terus tingkatkan ketajaman analisis pasar digital dan kelengkapan perancangan copywriting iklan Anda.';
+      if (finalScore >= 90) {
+        predicate = 'Sangat Kompeten (A)';
+        feedback = 'Luar biasa! Anda mampu menganalisis segmen pasar serta merancang listing e-commerce dan strategi social media ads secara tajam, persuasif, dan terukur.';
+      } else if (finalScore >= 80) {
+        predicate = 'Kompeten (B+)';
+        feedback = 'Sangat baik! Pemahaman produk kemasan kreatif dan perancangan strategi pemasaran digital Anda sudah sesuai dengan indikator kewirausahaan digital.';
+      } else if (finalScore >= 75) {
+        predicate = 'Cukup Kompeten (B)';
+        feedback = 'Baik! Konsep dasar pemasaran digital sudah terpenuhi, pertajam lagi pemilihan kata kunci SEO dan metrik evaluasi iklan.';
+      }
+
+      const certNumber = `KIK/${new Date().getFullYear()}/LKPD-${Math.floor(1000 + Math.random() * 9000)}`;
+      const certData = {
+        certNumber,
+        studentName,
+        studentClass,
+        studentAbsent,
+        studentEmail,
+        productName: (answers.lk11_nama || '').trim() || 'Produk Kemasan Kreatif',
+        scoreK1,
+        scoreK2,
+        finalScore,
+        predicate,
+        feedback,
+        violations: appState.violations,
+        workDate,
+        submissionReason: reason,
+        submittedAt: new Date().toISOString(),
+        reviewItems
+      };
+
+      appState.latestCertificateData = certData;
+
+      // Simpan ke LocalStorage, Firestore & Google Spreadsheet
+      await persistCertificateRecord(certData);
+
+      // Tampilkan Layar Sertifikat
+      document.getElementById('workspace-screen')?.classList.add('hidden');
+      document.getElementById('result-screen')?.classList.remove('hidden');
+      renderCertificateFromData(certData);
+
+      // Buka WhatsApp otomatis untuk mengirim rekap hasil
+      openWhatsAppReport(certData);
+    }
+
+    async function persistCertificateRecord(certData) {
+      const safeKey = sanitizeEmailKey(certData.studentEmail);
+
+      // 1. LocalStorage
+      try {
+        localStorage.setItem(`lkpd_kik_cert_${safeKey}`, JSON.stringify(certData));
+      } catch (e) {}
+
+      // 2. Google Spreadsheet Web App
+      const gsheetUrl = getGoogleSheetUrl();
+      if (gsheetUrl) {
+        try {
+          await fetch(gsheetUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(certData)
+          });
+        } catch (e) {}
+      }
+
+      // 3. Firestore Cloud
+      if (db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'lkpd_kik_attempts', safeKey);
+          await setDoc(docRef, certData);
+        } catch (e) {}
+      }
+    }
+
+    function renderCertificateFromData(data) {
+      document.getElementById('cert-number').textContent = `Nomor: ${data.certNumber || 'KIK/2026/LKPD-0000'}`;
+      document.getElementById('cert-student-name').textContent = data.studentName || 'Peserta Didik';
+      document.getElementById('cert-student-class').textContent = data.studentClass || '-';
+      document.getElementById('cert-student-absent').textContent = data.studentAbsent || '-';
+      document.getElementById('cert-student-email').textContent = data.studentEmail || '-';
+      document.getElementById('cert-product-name').textContent = `“${data.productName || 'Produk Kemasan Kreatif'}”`;
+
+      document.getElementById('cert-final-score').textContent = data.finalScore ?? 0;
+      document.getElementById('cert-predicate').textContent = data.predicate || 'Kompeten';
+      document.getElementById('cert-score-k1').textContent = `${data.scoreK1 ?? 0} / 100`;
+      document.getElementById('cert-score-k2').textContent = `${data.scoreK2 ?? 0} / 100`;
+
+      const barK1 = document.getElementById('cert-bar-k1');
+      const barK2 = document.getElementById('cert-bar-k2');
+      if (barK1) barK1.style.width = `${data.scoreK1 ?? 0}%`;
+      if (barK2) barK2.style.width = `${data.scoreK2 ?? 0}%`;
+
+      const vCount = Number(data.violations) || 0;
+      const integrityEl = document.getElementById('cert-integrity-status');
+      if (integrityEl) {
+        integrityEl.textContent = vCount === 0 ? 'Bersih (0 Pelanggaran)' : `Tercatat ${vCount} Pelanggaran`;
+        integrityEl.className = vCount === 0 ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold';
+      }
+
+      document.getElementById('cert-date').textContent = data.workDate || '-';
+      document.getElementById('cert-sign-date').textContent = data.workDate || '-';
+      document.getElementById('cert-feedback').textContent = data.feedback || '';
+      document.getElementById('submission-meta-info').textContent = data.submissionReason || 'Sertifikat resmi diterbitkan oleh sistem.';
+
+      // Render Rincian Review
+      const container = document.getElementById('review-details-container');
+      if (container && Array.isArray(data.reviewItems)) {
+        container.innerHTML = data.reviewItems.map(item => `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h4 class="text-sm font-bold text-slate-900">${escapeHtml(item.label)}</h4>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800">
+                Skor: ${item.earned} / ${item.max} (${escapeHtml(item.status)})
+              </span>
+            </div>
+            <p class="text-xs text-slate-700"><strong>Jawaban Anda:</strong> ${escapeHtml(item.userSummary)}</p>
+            <p class="text-xs text-teal-800 bg-teal-50/80 p-2.5 rounded-xl border border-teal-100"><strong>Acuan Kunci Guru:</strong> ${escapeHtml(item.ref)}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openWhatsAppReport(data) {
+      const msg = [
+        `*LAPORAN HASIL EVALUASI LKPD DIGITAL KIK*`,
+        `Nomor Sertifikat: ${data.certNumber}`,
+        `Nama: ${data.studentName}`,
+        `Kelas / Absen: ${data.studentClass} / ${data.studentAbsent}`,
+        `Email: ${data.studentEmail}`,
+        `Produk Kreatif: ${data.productName}`,
+        `Skor Memahami (K1): ${data.scoreK1}/100`,
+        `Skor Mengaplikasi (K2): ${data.scoreK2}/100`,
+        `*Nilai Akhir: ${data.finalScore} (${data.predicate})*`,
+        `Integritas Fokus: ${data.violations || 0}/3 Pelanggaran`,
+        `Tanggal: ${data.workDate}`,
+        `Guru Mapel: A. Rahman, S.Kom., Gr.`
+      ].join('\n');
+
+      let rawWa = (appState.teacherWaNumber || '').replace(/[^0-9]/g, '');
+      if (rawWa.startsWith('0')) {
+        rawWa = '62' + rawWa.slice(1);
+      }
+      const waUrl = rawWa
+        ? `https://wa.me/${rawWa}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * MEMUAT SELURUH DATA REKAP DARI LOCALSTORAGE, GOOGLE SPREADSHEET & CLOUD FIRESTORE
+     */
+    async function loadAllRecapRecords() {
+      const sourceInfo = document.getElementById('recap-source-info');
+      if (sourceInfo) sourceInfo.textContent = 'Menyinkronkan data rekap nilai...';
+      const recordsMap = new Map();
+
+      // 1. Ambil dari penyimpanan lokal (LocalStorage)
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith('lkpd_kik_cert_')) {
+            const raw = localStorage.getItem(key);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && parsed.studentName) {
+                recordsMap.set(parsed.studentEmail || key, parsed);
+              }
+            }
+          }
+        }
+      } catch (e) {}
+
+      // 2. Ambil seluruh data dari Google Spreadsheet jika URL terpasang
+      const gsheetUrl = getGoogleSheetUrl();
+      let gsheetCount = 0;
+      if (gsheetUrl) {
+        try {
+          const res = await fetch(`${gsheetUrl}?action=list`);
+          const json = await res.json();
+          if (json && Array.isArray(json.records)) {
+            json.records.forEach(item => {
+              if (item && item.studentName) {
+                recordsMap.set(item.studentEmail || item.certNumber, item);
+                gsheetCount++;
+              }
+            });
+          }
+        } catch (err) {}
+      }
+
+      // 3. Ambil seluruh data dari Firestore Cloud (lintas perangkat)
+      let cloudCount = 0;
+      if (db && currentUser) {
+        try {
+          const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'lkpd_kik_attempts');
+          const snapshot = await getDocs(colRef);
+          snapshot.forEach(docSnap => {
+            const data = docSnap.data();
+            if (data && data.studentName) {
+              recordsMap.set(data.studentEmail || docSnap.id, data);
+              cloudCount++;
+            }
+          });
+        } catch (err) {}
+      }
+
+      if (gsheetCount > 0) {
+        sourceInfo.textContent = `Terhubung dengan Google Spreadsheet (${gsheetCount} baris data)`;
+      } else if (cloudCount > 0) {
+        sourceInfo.textContent = `Tersinkronisasi dengan Cloud (${cloudCount} data online)`;
+      } else {
+        sourceInfo.textContent = 'Menampilkan data tersimpan pada perangkat ini.';
+      }
+
+      allRecapRecords = Array.from(recordsMap.values()).sort((a, b) => {
+        const tA = a.submittedAt ? new Date(a.submittedAt).getTime() : 0;
+        const tB = b.submittedAt ? new Date(b.submittedAt).getTime() : 0;
+        return tB - tA;
+      });
+
+      updateRecapStats(allRecapRecords);
+      renderRecapTable(document.getElementById('recap-search-input')?.value || '');
+    }
+
+    function updateRecapStats(list) {
+      const total = list.length;
+      const avg = total > 0 ? Math.round(list.reduce((sum, item) => sum + (Number(item.finalScore) || 0), 0) / total) : 0;
+      const max = total > 0 ? Math.max(...list.map(item => Number(item.finalScore) || 0)) : 0;
+      const pass = list.filter(item => (Number(item.finalScore) || 0) >= 75).length;
+
+      document.getElementById('recap-stat-total').textContent = total;
+      document.getElementById('recap-stat-avg').textContent = avg;
+      document.getElementById('recap-stat-max').textContent = max;
+      document.getElementById('recap-stat-pass').textContent = `${pass} Siswa`;
+    }
+
+    function renderRecapTable(filterQuery = '') {
+      const tbody = document.getElementById('recap-table-body');
+      const q = filterQuery.trim().toLowerCase();
+
+      const filtered = allRecapRecords.filter(item => {
+        if (!q) return true;
+        return (
+          (item.studentName || '').toLowerCase().includes(q) ||
+          (item.studentClass || '').toLowerCase().includes(q) ||
+          (item.studentEmail || '').toLowerCase().includes(q) ||
+          (item.productName || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="p-8 text-center text-slate-500 text-sm">Tidak ada data siswa yang sesuai.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = '';
+      filtered.forEach((item, idx) => {
+        const score = Number(item.finalScore) || 0;
+        const badgeClass = score >= 80
+          ? 'bg-emerald-100 text-emerald-800'
+          : score >= 70
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-rose-100 text-rose-800';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition';
+        tr.innerHTML = `
+          <td class="p-3.5 font-semibold text-slate-600">${idx + 1}</td>
+          <td class="p-3.5">
+            <div class="font-bold text-slate-900">${escapeHtml(item.studentName || '-')}</div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(item.workDate || '-')}</div>
+          </td>
+          <td class="p-3.5 text-slate-700 font-medium">${escapeHtml(item.studentClass || '-')} (No. ${escapeHtml(item.studentAbsent || '-')})</td>
+          <td class="p-3.5 text-xs text-slate-600">${escapeHtml(item.studentEmail || '-')}</td>
+          <td class="p-3.5 text-slate-800 font-medium">${escapeHtml(item.productName || '-')}</td>
+          <td class="p-3.5 text-center font-semibold text-slate-700">${item.scoreK1 ?? 0}</td>
+          <td class="p-3.5 text-center font-semibold text-slate-700">${item.scoreK2 ?? 0}</td>
+          <td class="p-3.5 text-center">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeClass}">${score}</span>
+          </td>
+          <td class="p-3.5 text-center text-xs font-bold ${item.violations > 0 ? 'text-rose-600' : 'text-emerald-600'}">
+            ${item.violations || 0}/3
+          </td>
+          <td class="p-3.5 text-center">
+            <button type="button" data-idx="${idx}" class="btn-inspect-cert px-3 py-1.5 rounded-lg bg-[#16253b] hover:bg-[#223859] text-[#f2cf7e] font-bold text-xs cursor-pointer">
+              Sertifikat
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll('.btn-inspect-cert').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = filtered[Number(btn.getAttribute('data-idx'))];
+          if (item) {
+            document.getElementById('recap-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('btn-back-to-recap').classList.remove('hidden');
+            renderCertificateFromData(item);
+          }
+        });
+      });
+    }
+
+    function exportRecapToCSV() {
+      if (allRecapRecords.length === 0) {
+        showToast('Belum ada data nilai siswa untuk diunduh.');
+        return;
+      }
+
+      const headers = ['No', 'Nomor Sertifikat', 'Nama Lengkap', 'Kelas', 'No Absen', 'Email', 'Produk Kreatif', 'Skor K1', 'Skor K2', 'Nilai Akhir', 'Predikat', 'Pelanggaran', 'Tanggal Ujian'];
+      const rows = allRecapRecords.map((item, idx) => [
+        idx + 1,
+        `"${(item.certNumber || '').replace(/"/g, '""')}"`,
+        `"${(item.studentName || '').replace(/"/g, '""')}"`,
+        `"${(item.studentClass || '').replace(/"/g, '""')}"`,
+        `"${(item.studentAbsent || '').replace(/"/g, '""')}"`,
+        `"${(item.studentEmail || '').replace(/"/g, '""')}"`,
+        `"${(item.productName || '').replace(/"/g, '""')}"`,
+        item.scoreK1 ?? 0,
+        item.scoreK2 ?? 0,
+        item.finalScore ?? 0,
+        `"${(item.predicate || '').replace(/"/g, '""')}"`,
+        item.violations ?? 0,
+        `"${(item.workDate || '').replace(/"/g, '""')}"`
+      ].join(','));
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Rekap_Nilai_LKPD_KIK_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File rekap nilai Excel (CSV) berhasil diunduh.');
     }
   </script>
 </body>
