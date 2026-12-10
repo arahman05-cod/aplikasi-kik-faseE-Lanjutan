@@ -328,19 +328,32 @@
           <p id="recap-source-info" class="text-xs text-slate-500">Memuat data rekap...</p>
         </div>
 
+        <!-- Pengaturan Koneksi & 1-Klik Buat Database Google Spreadsheet -->
+        <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-3">
         <!-- Pengaturan Koneksi Database Google Spreadsheet -->
-        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-          <div class="flex-1">
-            <label for="gsheet-webhook-input" class="block text-[11px] font-extrabold text-emerald-900 uppercase tracking-wider mb-1">
-              URL Database Google Spreadsheet (Google Apps Script Web App)
-            </label>
-            <input type="url" id="gsheet-webhook-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-                   class="w-full px-3.5 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-mono text-slate-800 focus:border-emerald-600 outline-none" />
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+          <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <div class="flex-1">
+              <label for="gsheet-webhook-input" class="block text-[11px] font-extrabold text-emerald-900 uppercase tracking-wider mb-1">
+                URL Database Google Spreadsheet (Google Apps Script Web App)
+              </label>
+              <input type="url" id="gsheet-webhook-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                     class="w-full px-3.5 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-mono text-slate-800 focus:border-emerald-600 outline-none" />
+            </div>
+            <div class="flex flex-wrap items-end gap-2">
+              <button id="btn-auto-create-gsheet" type="button" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#16253b] hover:bg-[#223859] text-[#f2cf7e] font-bold text-xs shadow-sm transition cursor-pointer">
+                1-Klik Buat Spreadsheet Otomatis
+              </button>
+              <button id="btn-save-gsheet-url" type="button" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition cursor-pointer">
+                Simpan & Sinkron
+              </button>
+            </div>
           </div>
-          <div class="flex items-end">
-            <button id="btn-save-gsheet-url" type="button" class="w-full md:w-auto px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition cursor-pointer">
-              Simpan & Sinkron Spreadsheet
-            </button>
+          <div id="gsheet-created-link-box" class="hidden pt-2 border-t border-emerald-200/80 flex items-center justify-between flex-wrap gap-2 text-xs">
+            <span id="gsheet-created-name" class="font-semibold text-emerald-900">File Spreadsheet Aktif</span>
+            <a id="gsheet-open-file-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+              Buka File Google Spreadsheet ↗
+            </a>
           </div>
         </div>
 
@@ -1041,11 +1054,12 @@
 
     /**
      * KONFIGURASI DATABASE GOOGLE SPREADSHEET (APPS SCRIPT WEB APP URL)
-     * Anda dapat menempelkan URL Web App Google Apps Script di bawah ini secara permanen
-     * atau menyimpannya langsung melalui menu Rekap Nilai (PIN 1988).
+     * [POSISI PENAMBAHAN URL GOOGLE SPREADSHEET UNTUK GITHUB]
+     * Tempelkan URL Web App Google Apps Script di dalam tanda petik di bawah ini:
      */
     const DEFAULT_GSHEET_WEBAPP_URL = '';
     const GSHEET_URL_STORAGE_KEY = 'lkpd_kik_gsheet_webapp_url';
+    const GSHEET_DIRECT_LINK_KEY = 'lkpd_kik_gsheet_direct_link';
 
     function getGoogleSheetUrl() {
       try {
@@ -1295,9 +1309,45 @@
       const btnBackToRecap = document.getElementById('btn-back-to-recap');
       const gsheetWebhookInput = document.getElementById('gsheet-webhook-input');
       const btnSaveGsheetUrl = document.getElementById('btn-save-gsheet-url');
+      const btnAutoCreateGsheet = document.getElementById('btn-auto-create-gsheet');
 
       if (gsheetWebhookInput) {
         gsheetWebhookInput.value = getGoogleSheetUrl();
+      }
+
+      if (btnAutoCreateGsheet) {
+        btnAutoCreateGsheet.addEventListener('click', async () => {
+          const urlVal = (gsheetWebhookInput?.value || '').trim();
+          if (!urlVal || !urlVal.startsWith('https://script.google.com/')) {
+            showToast('Tempelkan URL Web App Google Apps Script terlebih dahulu!');
+            gsheetWebhookInput?.focus();
+            return;
+          }
+          btnAutoCreateGsheet.disabled = true;
+          btnAutoCreateGsheet.textContent = 'Membuat File Spreadsheet...';
+          try {
+            localStorage.setItem(GSHEET_URL_STORAGE_KEY, urlVal);
+            const res = await fetch(`${urlVal}?action=setup`);
+            const json = await res.json();
+            if (json && json.status === 'ready' && json.spreadsheetUrl) {
+              const linkBox = document.getElementById('gsheet-created-link-box');
+              const nameEl = document.getElementById('gsheet-created-name');
+              const linkEl = document.getElementById('gsheet-open-file-link');
+              if (nameEl) nameEl.textContent = `Terhubung: ${json.spreadsheetName || 'Database_Nilai_LKPD_KIK'}`;
+              if (linkEl) linkEl.href = json.spreadsheetUrl;
+              linkBox?.classList.remove('hidden');
+              showToast('File Google Spreadsheet berhasil dibuat & terhubung otomatis!');
+              await loadAllRecapRecords();
+            } else {
+              showToast('Pastikan kode Master Apps Script sudah di-deploy dengan akses "Siapa saja (Anyone)".');
+            }
+          } catch (err) {
+            showToast('Gagal menghubungi Apps Script. Periksa kembali URL Web App Anda.');
+          } finally {
+            btnAutoCreateGsheet.disabled = false;
+            btnAutoCreateGsheet.textContent = '1-Klik Buat Spreadsheet Otomatis';
+          }
+        });
       }
 
       if (btnSaveGsheetUrl) {
@@ -1312,6 +1362,51 @@
           } catch (e) {}
           showToast(urlVal ? 'URL Google Spreadsheet disimpan! Menyinkronkan data...' : 'URL Spreadsheet dikosongkan.');
           await loadAllRecapRecords();
+        });
+      }
+
+      if (btnAutoCreateGsheet) {
+        btnAutoCreateGsheet.addEventListener('click', async () => {
+          const urlVal = (gsheetWebhookInput?.value || '').trim();
+          if (!urlVal || !urlVal.startsWith('https://script.google.com/')) {
+            showToast('Tempel dulu URL Web App Google Apps Script di kolom sebelah kiri!');
+            gsheetWebhookInput?.focus();
+            return;
+          }
+          try {
+            localStorage.setItem(GSHEET_URL_STORAGE_KEY, urlVal);
+          } catch (e) {}
+
+          btnAutoCreateGsheet.disabled = true;
+          const origHtml = btnAutoCreateGsheet.innerHTML;
+          btnAutoCreateGsheet.innerHTML = '<span>Membuat Spreadsheet...</span>';
+
+          try {
+            const res = await fetch(`${urlVal}?action=setup`);
+            const json = await res.json();
+            if (json && json.status === 'ready' && json.spreadsheetUrl) {
+              try {
+                localStorage.setItem(GSHEET_DIRECT_LINK_KEY, json.spreadsheetUrl);
+              } catch (e) {}
+              const linkBox = document.getElementById('gsheet-direct-link-box');
+              const openLink = document.getElementById('gsheet-open-link');
+              const fileLabel = document.getElementById('gsheet-file-label');
+              if (linkBox && openLink) {
+                openLink.href = json.spreadsheetUrl;
+                if (fileLabel) fileLabel.textContent = `Terhubung ke File: ${json.spreadsheetName || 'Database_Nilai_LKPD_KIK'}`;
+                linkBox.classList.remove('hidden');
+              }
+              showToast('Berhasil! File Google Spreadsheet otomatis dibuat & terhubung.');
+              await loadAllRecapRecords();
+            } else {
+              showToast('Respons Apps Script belum sesuai. Pastikan kode Master Generator sudah di-deploy.');
+            }
+          } catch (err) {
+            showToast('Gagal menghubungi Google Apps Script. Pastikan akses Web App disetel ke "Siapa saja (Anyone)".');
+          } finally {
+            btnAutoCreateGsheet.disabled = false;
+            btnAutoCreateGsheet.innerHTML = origHtml;
+          }
         });
       }
 
