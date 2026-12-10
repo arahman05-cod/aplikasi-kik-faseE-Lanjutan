@@ -177,62 +177,19 @@
             <li>Saat menekan tombol <strong>Mulai Mengerjakan</strong>, aplikasi akan masuk ke <strong>Mode Layar Penuh (Fullscreen)</strong>.</li>
             <li>Peserta didik <strong>dilarang keluar dari aplikasi, berpindah tab browser, membuka jendela lain, atau keluar dari mode layar penuh</strong>.</li>
             <li>Sistem memberikan toleransi maksimal <strong>3 kali peringatan</strong>. Pada <strong>pelanggaran ke-3</strong>, lembar kerja Anda akan <strong>otomatis dikunci, disimpan, dan langsung dinilai</strong>.</li>
-            <li><strong>Batasan Satu Email:</strong> Setiap alamat email hanya diperbolehkan mengerjakan LKPD <strong>sebanyak 1 kali</strong>.</li>
           </ul>
-        </div>
-
-        <!-- Verifikasi Email Peserta Didik (Single-Attempt Gate) -->
-        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <label for="login-student-email" class="block text-xs font-extrabold text-slate-800 uppercase tracking-wider">
-              Alamat Email Aktif Peserta Didik <span class="text-rose-500">*</span>
-            </label>
-            <span class="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200">
-              1 Email = 1 Kali Pengerjaan
-            </span>
-          </div>
-          <div class="relative">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
-            </div>
-            <input type="email" id="login-student-email" placeholder="nama.siswa@gmail.com"
-                   class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-medium transition" />
-          </div>
-
-          <div class="pt-1">
-            <label for="teacher-wa-target" class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1">
-              Nomor WhatsApp Guru Mapel (Opsional — Untuk Laporan Otomatis)
-            </label>
-            <input type="tel" id="teacher-wa-target" placeholder="Contoh: 081234567890 (Kosongkan jika siswa memilih kontak sendiri)"
-                   class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none text-sm transition" />
-          </div>
-          <!-- Kotak Peringatan Jika Email Sudah Pernah Digunakan -->
-          <div id="email-lock-alert" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-4 space-y-2.5">
-            <div class="flex items-start gap-2.5">
-              <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-              <div class="text-xs text-amber-950 space-y-1">
-                <p class="font-bold text-sm text-amber-900">Akses Ulang Dibatasi (Email Sudah Terdaftar)</p>
-                <p id="email-lock-detail">Alamat email ini sudah menyelesaikan LKPD sebelumnya dan tidak dapat mengulang pengerjaan.</p>
-              </div>
-            </div>
-            <div class="pt-1 flex justify-end">
-              <button id="btn-view-existing-cert" type="button" class="px-4 py-2 rounded-lg bg-[#16253b] hover:bg-[#223859] text-[#f2cf7e] font-bold text-xs shadow-sm transition cursor-pointer">
-                Tampilkan Sertifikat Sebelumnya
-              </button>
-            </div>
-          </div>
         </div>
 
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
           <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-            <p id="auth-status-text" class="text-xs text-slate-500">Menyiapkan koneksi sistem verifikasi...</p>
+            <p id="auth-status-text" class="text-xs text-slate-500">Sistem siap digunakan untuk pengerjaan LKPD.</p>
             <button id="btn-open-teacher-pin" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-300 flex items-center gap-1.5 transition cursor-pointer">
               <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
               <span>Rekap Nilai (Guru)</span>
             </button>
           </div>
           <button id="btn-start-exam" type="button" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
-            <span id="btn-start-text">Verifikasi Email & Mulai LKPD</span>
+            <span id="btn-start-text">Mulai Mengerjakan LKPD</span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </button>
         </div>
@@ -323,14 +280,12 @@
       <!-- Filter & Tabel Rekap -->
       <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-          <input type="text" id="recap-search-input" placeholder="Cari nama siswa, kelas, email, atau nama produk..."
+          <input type="text" id="recap-search-input" placeholder="Cari nama siswa, kelas, nomor sertifikat, atau produk..."
                  class="w-full sm:w-96 px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm" />
           <p id="recap-source-info" class="text-xs text-slate-500">Memuat data rekap...</p>
         </div>
 
         <!-- Pengaturan Koneksi & 1-Klik Buat Database Google Spreadsheet -->
-        <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-3">
-        <!-- Pengaturan Koneksi Database Google Spreadsheet -->
         <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
           <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
             <div class="flex-1">
@@ -364,7 +319,7 @@
                 <th class="p-3.5">No</th>
                 <th class="p-3.5">Nama Peserta Didik</th>
                 <th class="p-3.5">Kelas / Absen</th>
-                <th class="p-3.5">Email</th>
+                <th class="p-3.5">No. Sertifikat</th>
                 <th class="p-3.5">Produk Kreatif</th>
                 <th class="p-3.5 text-center">K1</th>
                 <th class="p-3.5 text-center">K2</th>
@@ -540,14 +495,10 @@
             <input type="text" id="student-absent" placeholder="Contoh: 14" class="track-input w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm transition" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Email Terverifikasi (1x Akses)</label>
-            <input type="email" id="student-email-readonly" readonly class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-blue-800 font-semibold outline-none text-sm cursor-not-allowed" />
-          </div>
-          <div>
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Hari & Tanggal Ujian</label>
             <input type="text" id="work-date" readonly class="track-input w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-semibold outline-none text-sm cursor-not-allowed" />
           </div>
-          <div>
+          <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Guru Mata Pelajaran KIK</label>
             <input type="text" value="A. Rahman, S.Kom., Gr." readonly class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-semibold outline-none text-sm cursor-not-allowed" />
           </div>
@@ -957,7 +908,7 @@
               Nama Peserta Didik
             </h2>
             <p class="text-sm font-semibold text-slate-700 pt-1.5">
-              Kelas: <span id="cert-student-class" class="text-[#16253b]">-</span> &nbsp;|&nbsp; Nomor Absen: <span id="cert-student-absent" class="text-[#16253b]">-</span> &nbsp;|&nbsp; Email: <span id="cert-student-email" class="text-[#16253b]">-</span>
+              Kelas: <span id="cert-student-class" class="text-[#16253b]">-</span> &nbsp;|&nbsp; Nomor Absen: <span id="cert-student-absent" class="text-[#16253b]">-</span>
             </p>
           </div>
 
@@ -1048,7 +999,6 @@
     let db = null;
     let auth = null;
     let currentUser = null;
-    let cachedExistingRecord = null;
     let allRecapRecords = [];
     const TEACHER_RECAP_PIN = '1988';
 
@@ -1057,7 +1007,7 @@
      * [POSISI PENAMBAHAN URL GOOGLE SPREADSHEET UNTUK GITHUB]
      * Tempelkan URL Web App Google Apps Script di dalam tanda petik di bawah ini:
      */
-    const DEFAULT_GSHEET_WEBAPP_URL = '';
+    const DEFAULT_GSHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyssj4fINZ-XjyNNGnEPyn1vOgBo9twA6YEKe1551GJ3u0jBeXem-XoR87qt8s7PaBa/exec';
     const GSHEET_URL_STORAGE_KEY = 'lkpd_kik_gsheet_webapp_url';
     const GSHEET_DIRECT_LINK_KEY = 'lkpd_kik_gsheet_direct_link';
 
@@ -1080,7 +1030,7 @@
           currentUser = user;
           const statusEl = document.getElementById('auth-status-text');
           if (user && statusEl) {
-            statusEl.textContent = 'Sistem verifikasi satu email aktif & siap digunakan.';
+            statusEl.textContent = 'Sistem evaluasi & penyimpanan siap digunakan.';
             statusEl.className = 'text-xs text-emerald-700 font-medium';
           }
         });
@@ -1099,7 +1049,7 @@
         })();
       } else {
         const statusEl = document.getElementById('auth-status-text');
-        if (statusEl) statusEl.textContent = 'Sistem verifikasi email siap digunakan.';
+        if (statusEl) statusEl.textContent = 'Sistem siap digunakan untuk pengerjaan LKPD.';
       }
     } catch (e) {
       // Fallback aman bila konfigurasi environment tidak tersedia
@@ -1111,8 +1061,6 @@
     const appState = {
       isStarted: false,
       isSubmitted: false,
-      studentEmail: '',
-      teacherWaNumber: '',
       latestCertificateData: null,
       violations: 0,
       maxViolations: 3,
@@ -1287,8 +1235,6 @@
       if (headerDateEl) headerDateEl.textContent = formattedExamDate;
 
       const btnStart = document.getElementById('btn-start-exam');
-      const loginEmailInput = document.getElementById('login-student-email');
-      const btnViewExistingCert = document.getElementById('btn-view-existing-cert');
       const btnResume = document.getElementById('btn-resume-lockdown');
       const btnSubmit = document.getElementById('btn-submit-lkpd');
       const btnCancelSubmit = document.getElementById('btn-cancel-submit');
@@ -1365,51 +1311,6 @@
         });
       }
 
-      if (btnAutoCreateGsheet) {
-        btnAutoCreateGsheet.addEventListener('click', async () => {
-          const urlVal = (gsheetWebhookInput?.value || '').trim();
-          if (!urlVal || !urlVal.startsWith('https://script.google.com/')) {
-            showToast('Tempel dulu URL Web App Google Apps Script di kolom sebelah kiri!');
-            gsheetWebhookInput?.focus();
-            return;
-          }
-          try {
-            localStorage.setItem(GSHEET_URL_STORAGE_KEY, urlVal);
-          } catch (e) {}
-
-          btnAutoCreateGsheet.disabled = true;
-          const origHtml = btnAutoCreateGsheet.innerHTML;
-          btnAutoCreateGsheet.innerHTML = '<span>Membuat Spreadsheet...</span>';
-
-          try {
-            const res = await fetch(`${urlVal}?action=setup`);
-            const json = await res.json();
-            if (json && json.status === 'ready' && json.spreadsheetUrl) {
-              try {
-                localStorage.setItem(GSHEET_DIRECT_LINK_KEY, json.spreadsheetUrl);
-              } catch (e) {}
-              const linkBox = document.getElementById('gsheet-direct-link-box');
-              const openLink = document.getElementById('gsheet-open-link');
-              const fileLabel = document.getElementById('gsheet-file-label');
-              if (linkBox && openLink) {
-                openLink.href = json.spreadsheetUrl;
-                if (fileLabel) fileLabel.textContent = `Terhubung ke File: ${json.spreadsheetName || 'Database_Nilai_LKPD_KIK'}`;
-                linkBox.classList.remove('hidden');
-              }
-              showToast('Berhasil! File Google Spreadsheet otomatis dibuat & terhubung.');
-              await loadAllRecapRecords();
-            } else {
-              showToast('Respons Apps Script belum sesuai. Pastikan kode Master Generator sudah di-deploy.');
-            }
-          } catch (err) {
-            showToast('Gagal menghubungi Google Apps Script. Pastikan akses Web App disetel ke "Siapa saja (Anyone)".');
-          } finally {
-            btnAutoCreateGsheet.disabled = false;
-            btnAutoCreateGsheet.innerHTML = origHtml;
-          }
-        });
-      }
-
       // Event PIN Guru & Dashboard Rekap
       if (btnOpenTeacherPin) {
         btnOpenTeacherPin.addEventListener('click', () => {
@@ -1464,23 +1365,9 @@
         });
       }
 
-      // Event Verifikasi Email & Mulai LKPD
+      // Event Mulai LKPD
       if (btnStart) {
         btnStart.addEventListener('click', handleStartExam);
-      }
-      if (loginEmailInput) {
-        loginEmailInput.addEventListener('input', () => {
-          document.getElementById('email-lock-alert')?.classList.add('hidden');
-        });
-      }
-      if (btnViewExistingCert) {
-        btnViewExistingCert.addEventListener('click', () => {
-          if (cachedExistingRecord) {
-            document.getElementById('start-screen')?.classList.add('hidden');
-            document.getElementById('result-screen')?.classList.remove('hidden');
-            renderCertificateFromData(cachedExistingRecord);
-          }
-        });
       }
 
       // Event Resume Lockdown
@@ -1596,99 +1483,11 @@
         .replace(/"/g, '&quot;');
     }
 
-    function sanitizeEmailKey(email) {
-      return email.trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
-    }
-
     /**
-     * CEK STATUS EMAIL (LOCALSTORAGE, GOOGLE SPREADSHEET & FIRESTORE)
+     * MEMULAI UJIAN LANGSUNG TANPA INPUT EMAIL / NOMOR WA
      */
-    async function checkEmailAlreadyUsed(email) {
-      const normalized = email.trim().toLowerCase();
-      const safeKey = sanitizeEmailKey(normalized);
-
-      // 1. Cek LocalStorage
-      try {
-        const localRaw = localStorage.getItem(`lkpd_kik_cert_${safeKey}`);
-        if (localRaw) {
-          return JSON.parse(localRaw);
-        }
-      } catch (e) {}
-
-      // 2. Cek Google Spreadsheet Web App
-      const gsheetUrl = getGoogleSheetUrl();
-      if (gsheetUrl) {
-        try {
-          const res = await fetch(`${gsheetUrl}?action=check&email=${encodeURIComponent(normalized)}`);
-          const json = await res.json();
-          if (json && json.exists && json.record) {
-            try {
-              localStorage.setItem(`lkpd_kik_cert_${safeKey}`, JSON.stringify(json.record));
-            } catch (e) {}
-            return json.record;
-          }
-        } catch (e) {}
-      }
-
-      // 3. Cek Firestore Cloud
-      if (db && currentUser) {
-        try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'lkpd_kik_attempts', safeKey);
-          const snap = await getDoc(docRef);
-          if (snap.exists()) {
-            const data = snap.data();
-            try {
-              localStorage.setItem(`lkpd_kik_cert_${safeKey}`, JSON.stringify(data));
-            } catch (e) {}
-            return data;
-          }
-        } catch (e) {}
-      }
-
-      return null;
-    }
-
-    /**
-     * MEMULAI UJIAN SETELAH VERIFIKASI EMAIL
-     */
-    async function handleStartExam() {
-      const emailInput = document.getElementById('login-student-email');
-      const waInput = document.getElementById('teacher-wa-target');
-      const btnStart = document.getElementById('btn-start-exam');
-      const btnStartText = document.getElementById('btn-start-text');
-
-      const email = (emailInput?.value || '').trim().toLowerCase();
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showToast('Masukkan alamat email yang valid terlebih dahulu!');
-        emailInput?.focus();
-        return;
-      }
-
-      if (btnStart) btnStart.disabled = true;
-      if (btnStartText) btnStartText.textContent = 'Memeriksa Riwayat Email...';
-
-      const existing = await checkEmailAlreadyUsed(email);
-
-      if (btnStart) btnStart.disabled = false;
-      if (btnStartText) btnStartText.textContent = 'Verifikasi Email & Mulai LKPD';
-
-      if (existing) {
-        cachedExistingRecord = existing;
-        const alertBox = document.getElementById('email-lock-alert');
-        const detailEl = document.getElementById('email-lock-detail');
-        if (detailEl) {
-          detailEl.textContent = `Email ${email} tercatat atas nama ${existing.studentName} (${existing.studentClass}) dengan Nilai Akhir ${existing.finalScore}. Satu email hanya dapat mengerjakan 1 kali.`;
-        }
-        alertBox?.classList.remove('hidden');
-        return;
-      }
-
-      appState.studentEmail = email;
-      appState.teacherWaNumber = (waInput?.value || '').trim();
+    function handleStartExam() {
       appState.isStarted = true;
-
-      const readonlyEmailEl = document.getElementById('student-email-readonly');
-      if (readonlyEmailEl) readonlyEmailEl.value = email;
 
       document.getElementById('start-screen')?.classList.add('hidden');
       document.getElementById('workspace-screen')?.classList.remove('hidden');
@@ -1880,7 +1679,6 @@
       const studentClass = (document.getElementById('student-class')?.value || '').trim() || '-';
       const studentAbsent = (document.getElementById('student-absent')?.value || '').trim() || '-';
       const workDate = (document.getElementById('work-date')?.value || '').trim() || getFormattedIndonesianExamDate();
-      const studentEmail = appState.studentEmail || (document.getElementById('student-email-readonly')?.value || '').trim().toLowerCase() || 'siswa@sekolah.sch.id';
 
       // Ambil seluruh jawaban siswa
       const answers = {
@@ -1981,7 +1779,6 @@
         studentName,
         studentClass,
         studentAbsent,
-        studentEmail,
         productName: (answers.lk11_nama || '').trim() || 'Produk Kemasan Kreatif',
         scoreK1,
         scoreK2,
@@ -2010,11 +1807,13 @@
     }
 
     async function persistCertificateRecord(certData) {
-      const safeKey = sanitizeEmailKey(certData.studentEmail);
+      const recordKey = `${certData.studentName}_${certData.studentClass}_${certData.certNumber}`
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '_');
 
       // 1. LocalStorage
       try {
-        localStorage.setItem(`lkpd_kik_cert_${safeKey}`, JSON.stringify(certData));
+        localStorage.setItem(`lkpd_kik_cert_${recordKey}`, JSON.stringify(certData));
       } catch (e) {}
 
       // 2. Google Spreadsheet Web App
@@ -2033,7 +1832,7 @@
       // 3. Firestore Cloud
       if (db && currentUser) {
         try {
-          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'lkpd_kik_attempts', safeKey);
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'lkpd_kik_attempts', recordKey);
           await setDoc(docRef, certData);
         } catch (e) {}
       }
@@ -2044,7 +1843,6 @@
       document.getElementById('cert-student-name').textContent = data.studentName || 'Peserta Didik';
       document.getElementById('cert-student-class').textContent = data.studentClass || '-';
       document.getElementById('cert-student-absent').textContent = data.studentAbsent || '-';
-      document.getElementById('cert-student-email').textContent = data.studentEmail || '-';
       document.getElementById('cert-product-name').textContent = `“${data.productName || 'Produk Kemasan Kreatif'}”`;
 
       document.getElementById('cert-final-score').textContent = data.finalScore ?? 0;
@@ -2093,7 +1891,6 @@
         `Nomor Sertifikat: ${data.certNumber}`,
         `Nama: ${data.studentName}`,
         `Kelas / Absen: ${data.studentClass} / ${data.studentAbsent}`,
-        `Email: ${data.studentEmail}`,
         `Produk Kreatif: ${data.productName}`,
         `Skor Memahami (K1): ${data.scoreK1}/100`,
         `Skor Mengaplikasi (K2): ${data.scoreK2}/100`,
@@ -2103,14 +1900,7 @@
         `Guru Mapel: A. Rahman, S.Kom., Gr.`
       ].join('\n');
 
-      let rawWa = (appState.teacherWaNumber || '').replace(/[^0-9]/g, '');
-      if (rawWa.startsWith('0')) {
-        rawWa = '62' + rawWa.slice(1);
-      }
-      const waUrl = rawWa
-        ? `https://wa.me/${rawWa}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
@@ -2131,7 +1921,7 @@
             if (raw) {
               const parsed = JSON.parse(raw);
               if (parsed && parsed.studentName) {
-                recordsMap.set(parsed.studentEmail || key, parsed);
+                recordsMap.set(parsed.certNumber || key, parsed);
               }
             }
           }
@@ -2148,7 +1938,7 @@
           if (json && Array.isArray(json.records)) {
             json.records.forEach(item => {
               if (item && item.studentName) {
-                recordsMap.set(item.studentEmail || item.certNumber, item);
+                recordsMap.set(item.certNumber || `${item.studentName}_${item.studentClass}`, item);
                 gsheetCount++;
               }
             });
@@ -2165,7 +1955,7 @@
           snapshot.forEach(docSnap => {
             const data = docSnap.data();
             if (data && data.studentName) {
-              recordsMap.set(data.studentEmail || docSnap.id, data);
+              recordsMap.set(data.certNumber || docSnap.id, data);
               cloudCount++;
             }
           });
@@ -2211,7 +2001,7 @@
         return (
           (item.studentName || '').toLowerCase().includes(q) ||
           (item.studentClass || '').toLowerCase().includes(q) ||
-          (item.studentEmail || '').toLowerCase().includes(q) ||
+          (item.certNumber || '').toLowerCase().includes(q) ||
           (item.productName || '').toLowerCase().includes(q)
         );
       });
@@ -2239,7 +2029,7 @@
             <div class="text-[11px] text-slate-500">${escapeHtml(item.workDate || '-')}</div>
           </td>
           <td class="p-3.5 text-slate-700 font-medium">${escapeHtml(item.studentClass || '-')} (No. ${escapeHtml(item.studentAbsent || '-')})</td>
-          <td class="p-3.5 text-xs text-slate-600">${escapeHtml(item.studentEmail || '-')}</td>
+          <td class="p-3.5 text-xs font-mono text-slate-600">${escapeHtml(item.certNumber || '-')}</td>
           <td class="p-3.5 text-slate-800 font-medium">${escapeHtml(item.productName || '-')}</td>
           <td class="p-3.5 text-center font-semibold text-slate-700">${item.scoreK1 ?? 0}</td>
           <td class="p-3.5 text-center font-semibold text-slate-700">${item.scoreK2 ?? 0}</td>
@@ -2277,14 +2067,13 @@
         return;
       }
 
-      const headers = ['No', 'Nomor Sertifikat', 'Nama Lengkap', 'Kelas', 'No Absen', 'Email', 'Produk Kreatif', 'Skor K1', 'Skor K2', 'Nilai Akhir', 'Predikat', 'Pelanggaran', 'Tanggal Ujian'];
+      const headers = ['No', 'Nomor Sertifikat', 'Nama Lengkap', 'Kelas', 'No Absen', 'Produk Kreatif', 'Skor K1', 'Skor K2', 'Nilai Akhir', 'Predikat', 'Pelanggaran', 'Tanggal Ujian'];
       const rows = allRecapRecords.map((item, idx) => [
         idx + 1,
         `"${(item.certNumber || '').replace(/"/g, '""')}"`,
         `"${(item.studentName || '').replace(/"/g, '""')}"`,
         `"${(item.studentClass || '').replace(/"/g, '""')}"`,
         `"${(item.studentAbsent || '').replace(/"/g, '""')}"`,
-        `"${(item.studentEmail || '').replace(/"/g, '""')}"`,
         `"${(item.productName || '').replace(/"/g, '""')}"`,
         item.scoreK1 ?? 0,
         item.scoreK2 ?? 0,
